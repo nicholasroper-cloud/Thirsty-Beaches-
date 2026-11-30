@@ -185,7 +185,8 @@ function cleanSpecial(s) {
 const strList = (a, n) => Array.isArray(a) ? a.filter(x => typeof x === "string" && x.length <= 120 && !/[\u0000-\u001f]/.test(x)).slice(0, n) : [];
 const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi) ? v : undefined;
 const CONTROL_STALE_MS = 15 * 60000;
-function controlPublic(c, ageMs) {
+/* quiet: the Worker's kiosk quiet mode (staff toggle on thirstybeaches.com/trailer). true = greeter OFF, whatever Control says. */
+function controlPublic(c, ageMs, quiet) {
   const src = (c && typeof c === "object" && !Array.isArray(c)) ? c : {};
   const out = { soldOut: strList(src.soldOut, 500), soldOutOptions: strList(src.soldOutOptions, 500),
     specials: (Array.isArray(src.specials) ? src.specials.slice(0, 20) : []).map(cleanSpecial).filter(Boolean),
@@ -194,7 +195,8 @@ function controlPublic(c, ageMs) {
   const g = src.greeter && typeof src.greeter === "object" && !Array.isArray(src.greeter) ? src.greeter : null;
   // a Control copy older than 15 minutes (GitHub unreachable) switches the camera OFF: "cannot read Control" never means "keep going"
   const stale = typeof ageMs === "number" && ageMs > CONTROL_STALE_MS;
-  out.greeter = { enabled: !stale && !!(g && g.enabled === true) };
+  out.greeter = { enabled: !stale && quiet !== true && !!(g && g.enabled === true) };
+  if (quiet === true) out.quiet = true;
   if (g) {
     for (const [k, lo, hi] of [["volume", 0, 1], ["motionThreshold", 0, 1], ["approachFaceSize", 0, 1], ["closeSize", 0, 1]]) { const v = num(g[k], lo, hi); if (v !== undefined) out.greeter[k] = v; }
     if (typeof g.debug === "boolean") out.greeter.debug = g.debug;

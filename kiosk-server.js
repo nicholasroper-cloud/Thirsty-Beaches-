@@ -843,6 +843,26 @@ async function checkControl() {
   try { runRemoteCommands(c.commands); } catch (e) { console.warn("remote commands failed:", e.message); }
 }
 
+/* ---- Quiet mode (tb-where Worker GET /kiosk/quiet), every ~30 s ----
+   Staff flip it on thirstybeaches.com/trailer. While on, /control tells the greeter to switch off (camera + spoken lines).
+   Unreachable Worker = keep the last answer (a quiet kiosk stays quiet; the greeter's own fail-closed rules still apply). */
+const QUIET_URL = (process.env.KIOSK_QUIET_URL || (PRIZE_API.replace(/\/+$/, "") + "/kiosk/quiet")).trim();
+let kioskQuiet = false;
+async function checkQuiet() {
+  if (!QUIET_URL || QUIET_URL === "off") return;
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(QUIET_URL, { signal: ctl.signal });
+    if (!r.ok) throw new Error(`${r.status}`);
+    const d = await r.json();
+    const q = !!(d && d.quiet === true);
+    if (q !== kioskQuiet) console.log(`Quiet mode ${q ? "ON — greeter off" : "OFF — greeter back to Control setting"}`);
+    kioskQuiet = q;
+  } catch (e) { /* offline: keep the last answer */ }
+  finally { clearTimeout(t); }
+}
+
 let settingsErrKey = "", commandErrKey = "";
 function applyRemoteSettings(raw) {
   const { settings, errors } = lib.validateSettings(raw);
@@ -1104,7 +1124,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && pathname === "/version") return sendJSON(res, 200, { v: versionTag() });
   // local diagnostics (the server only listens on 127.0.0.1): the same report the heartbeat sends
   if (req.method === "GET" && pathname === "/kiosk-status") return sendJSON(res, 200, heartbeatPayload());
-  if (req.method === "GET" && pathname === "/control") return sendJSON(res, 200, lib.controlPublic(controlCache, controlCache ? Date.now() - controlFetchedAt : null));
+  if (req.method === "GET" && pathname === "/control") return sendJSON(res, 200, lib.controlPublic(controlCache, controlCache ? Date.now() - controlFetchedAt : null, kioskQuiet));
 
   if (req.method === "GET" && pathname.startsWith("/assets/")) {
     if (pathname.includes("\0") || pathname.includes("\\")) return send(res, 400, "bad request");
@@ -1390,6 +1410,12 @@ if (CONTROL_URL) {
   setInterval(checkControl, parseInt(process.env.TB_CONTROL_MS || "", 10) || 90000);   // then every 90s
 } else {
   console.log("Remote sold-out OFF — set CONTROL_URL in kiosk-config.env to enable.");
+}
+
+if (QUIET_URL && QUIET_URL !== "off") {
+  console.log(`Quiet mode check ON — every 30 s from ${QUIET_URL}`);
+  checkQuiet();
+  setInterval(checkQuiet, parseInt(process.env.TB_QUIET_MS || "", 10) || 30000);
 }
 
 // Run the health-ping loop if a URL is set locally OR could arrive via the cloud

@@ -145,6 +145,11 @@ t("CR-006: a stale Control copy switches the greeter off", () => {
   assert.strictEqual(lib.controlPublic(c, lib.CONTROL_STALE_MS + 1).greeter.enabled, false, "older than 15 minutes = off");
   assert.strictEqual(lib.controlPublic(c, null).greeter.enabled, true, "no age given (first fetch) keeps the fetched value");
   assert.deepStrictEqual(lib.controlPublic(null, null).greeter, { enabled: false }, "no Control data at all = off");
+  assert.strictEqual(lib.controlPublic(c, 0, true).greeter.enabled, false, "quiet mode turns the greeter off");
+  assert.strictEqual(lib.controlPublic(c, 0, true).quiet, true);
+  assert.strictEqual(lib.controlPublic(c, 0, false).greeter.enabled, true, "quiet off = Control decides");
+  assert.strictEqual(lib.controlPublic(c, 0, "true").greeter.enabled, true, "only the literal true means quiet");
+  assert.strictEqual(lib.controlPublic(c, 0, false).quiet, undefined);
   assert.deepStrictEqual(lib.controlPublic(c, 20 * 60000).soldOut, ["x"], "sold-out lists still served from the last copy");
 });
 

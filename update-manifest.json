@@ -1,5 +1,5 @@
 {
-  "version": 50,
+  "version": 51,
   "files": [
     {
       "path": "drink-kiosk.html",
@@ -57,15 +57,15 @@
     },
     {
       "path": "kiosk-server.js",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-server.js?v=01d3a37e48ce",
-      "sha256": "01d3a37e48cee0e54d04c8735af9d9fc48c5337d6a690bd8c7a655c26f44d451",
-      "size": 90807
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-server.js?v=92fd265cb8f6",
+      "sha256": "92fd265cb8f6ecdd41760e1d37273eab58ffe934df5f2d42a45721737696bd17",
+      "size": 92071
     },
     {
       "path": "kiosk-lib.js",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-lib.js?v=3c78ad799a12",
-      "sha256": "3c78ad799a120f59587c9257e7c246f4b9517e835aacf9705841ad630a08daf8",
-      "size": 21920
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-lib.js?v=8e9059158add",
+      "sha256": "8e9059158addad5dd1ade5709a4f550c8fe770d963da80ffedb912f03d93f981",
+      "size": 22117
     },
     {
       "path": "kiosk-supervisor.js",
@@ -681,8 +681,8 @@
     },
     {
       "path": "tb-bootstrap.json",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/tb-bootstrap.json?v=b84e6ecc598a",
-      "sha256": "b84e6ecc598a4a449806be319d4934fb7e4e9eb77700a01be42259634fbb636a",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/tb-bootstrap.json?v=aaf6bf753c49",
+      "sha256": "aaf6bf753c496d428a14fd6f07c6116203dc5c851ebd76e5637c7a4b0771bd63",
       "size": 546
     },
     {
