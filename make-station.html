@@ -654,6 +654,7 @@ const UP_FLOAT=/^float:\s*/i;
 const modText=m=>String(m).replace(UP_FLOAT,'');
 const capLabel=m=>{const n=norm(modText(m));return n==='vanilla'?'Vanilla soft serve':(n==='dole whip'||n==='pineapple soft serve')?'Pineapple soft serve':/^twist/.test(n)?'Twist (Pineapple + vanilla)':modText(m);};
 function classify(m,cat){if(UP_FLOAT.test(m))return"cap";const n=norm(m);
+ if(/ puree$/.test(n))return"puree";   // the kiosk says "Raspberry Puree"; plain "Raspberry" is the syrup
  if(FLOAT_CAT.test(norm(cat||''))){if(CAP_RE.test(n))return"cap";for(const k of ["boost","serve","top","cap"])if(SET[k]&&SET[k].has(n))return k;}
  for(const k of ["size","base","flavor","puree","cream","style","extra","topper","cap","boost","serve","top","temp","milk"])if(SET[k]&&SET[k].has(n))return k;
  if(/\b(small|medium|large|regular)\b/.test(n)||/\d+ ?oz/.test(n))return"size";return"other";}

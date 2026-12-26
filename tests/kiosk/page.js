@@ -127,6 +127,29 @@ const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b, i); a
   }
   for (const l of cases) ok(priced(l) === Math.round(l.unit * 100), `price book accepts ${l.name} [${l.mods.join(", ")}] at $${l.unit}`);
 
+  // ---- a puree says so on the order (Peach and Raspberry are also syrups), and phone pay still prices it ----
+  for (const [cat, id] of [["dirtysodas", "pour-decisions"], ["lemonades", "main-squeeze"]]) for (const f of ["Strawberry", "Mango", "Pineapple", "Peach", "Raspberry"]) {
+    const sp = A.defaultSel(cat, item(cat, id));
+    for (const o of MENU[cat].options) if (o.required && !o.multi && !sp[o.key]) sp[o.key] = o.choices[0].name;
+    const plain = lineOf(cat, id, sp); sp.puree = [f];
+    const l = lineOf(cat, id, sp);
+    ok(l.mods.includes(f + " Puree") && !l.mods.includes(f), `${id}: the order says ${f} Puree`);
+    eq(Math.round((l.unit - plain.unit) * 100), 99, "a puree costs the menu price");
+    eq(priced(l), Math.round(l.unit * 100), `price book accepts ${f} Puree`);
+    eq(priced({ ...l, mods: l.mods.map(m => m === f + " Puree" ? f : m) }), Math.round(l.unit * 100), "and the bare name from a kiosk that has not updated yet");
+  }
+  {
+    const sb = { ...A.defaultSel("dirtysodas", item("dirtysodas", "thirst-trap")), flavor: ["Raspberry"], puree: ["Raspberry"] }, l = lineOf("dirtysodas", "thirst-trap", sb);
+    ok(l.mods.includes("Raspberry") && l.mods.includes("Raspberry Puree"), "syrup and puree together read differently");
+    eq(priced(l), Math.round(l.unit * 100), "price book accepts both together");
+    eq(priced({ ...l, unit: +(l.unit - 0.49).toFixed(2) }), null, "a puree at the syrup price is refused");
+    const { soldOutProblem } = await import(path.join(ROOT, "cloud/src/order-ahead.js"));
+    const syrupOnly = { ...l, mods: l.mods.filter(m => !/Puree$/.test(m)) }, pureeOnly = { ...l, mods: l.mods.filter(m => m !== "Raspberry") };
+    eq(soldOutProblem([pureeOnly], { soldOutOptions: ["puree:Raspberry"] }, KIOSK_MENU), { line: 0, what: "Raspberry Puree" }, "a sold-out puree is caught");
+    eq(soldOutProblem([pureeOnly], { soldOutOptions: ["flavor:Raspberry"] }, KIOSK_MENU), null, "a sold-out syrup does not block the puree");
+    ok(soldOutProblem([syrupOnly], { soldOutOptions: ["flavor:Raspberry"] }, KIOSK_MENU), "a sold-out syrup is still caught");
+  }
+
   // ---- age screen thresholds ----
   const Y = 2026;
   eq([A.ageYearOk(Y - 14, Y), A.ageYearOk(Y - 13, Y), A.ageYearOk(Y - 12, Y), A.ageYearOk(Y - 40, Y)], [true, false, false, true], "a year that could still be 12 does not open the camera");

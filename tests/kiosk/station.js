@@ -96,4 +96,16 @@ t("a size-up made on the kiosk shows on the cup badge (size is a normal mod now)
   assert.strictEqual(p.cup, "Large 32oz");
   assert.ok(!names(p).includes("Size up"));
 });
+t("a fruit puree is built as a puree, and the plain name stays the syrup", () => {
+  for (const f of ["Strawberry", "Mango", "Pineapple", "Peach", "Raspberry"]) {
+    assert.strictEqual(api.classify(f + " Puree", "Dirty Sodas"), "puree", f);
+    const p = api.plan("Thirst Trap", ["Medium 24oz", "Dr Pepper", f + " Puree"], "Dirty Sodas");
+    const st = p.steps.filter(x => x[0] === f + " Puree");
+    assert.ok(st.length === 1 && st[0][2] === "1.5 oz" && st[0][3] === "add", JSON.stringify(p.steps));
+    assert.ok(!p.steps.some(x => x[2] === "?"), "no unknown-add-on step");
+  }
+  for (const f of ["Peach", "Raspberry"]) assert.strictEqual(api.classify(f, "Dirty Sodas"), "flavor", f);
+  const both = names(api.plan("Thirst Trap", ["Medium 24oz", "Dr Pepper", "Raspberry", "Raspberry Puree"], "Dirty Sodas"));
+  assert.ok(both.includes("Raspberry") && both.includes("Raspberry Puree"), "both when both were bought");
+});
 console.log("station: " + n + " checks passed");

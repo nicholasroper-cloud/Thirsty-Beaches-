@@ -23,6 +23,7 @@ const MAP = { version: 1, floats: [{ mod: "Float: Dole Whip", clover: "FLOATDOLE
     options: [
       { key: "size", multi: false, choices: [{ name: SZ[0], clover: "MODSMALL00001" }, { name: SZ[1], clover: "MODMEDIUM0001" }, { name: SZ[2], clover: "MODLARGE00001" }] },
       { key: "flavor", multi: true, choices: [{ name: "Coconut", clover: "MODCOCONUT001" }, { name: "Lime", clover: null }] },
+      { key: "puree", multi: true, choices: [{ name: "Coconut", clover: "MODCOCONUT001" }] },   // same word as the syrup, like Peach and Raspberry on the real menu
     ] } } };
 
 /* ---------------- fake Clover ---------------- */
@@ -234,6 +235,8 @@ function mkFake() {
     ok(/^[0-9a-f]{32}$/.test(q.quoteId) && q.expiresInMs === 600000);
     ok(q.lines[0].mods.join() === "Medium 24oz,Coconut", "mods come back in menu order");
     eq(f2(r).filter(c => c === "POST /atomic_order/checkouts").length, 1, "Clover's checkout was asked");
+    const qp = (await (await rig()).api.quote({ cart: [L({ sel: { size: SZ[1], flavor: ["Coconut"], puree: ["Coconut"] } })] })).body;
+    ok(qp.lines[0].mods.join() === "Medium 24oz,Coconut,Coconut Puree", "a puree says so on a card order too: " + qp.lines[0].mods.join());
     ok(!f2(r).includes("POST /atomic_order/orders"), "a quote creates NO order");
     // qty, float, notes
     const q2 = (await r.api.quote({ cart: [L({ qty: 2, float: "Float: Dole Whip", notes: ["Pretty in pink", "x|y"], nick: "Cap'n" })] })).body;

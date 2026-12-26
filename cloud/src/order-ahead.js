@@ -11,7 +11,7 @@
    On when ORDER_AHEAD is "true" (set in wrangler.toml [vars], see OPS.md). Needs CLOVER_ECOMM_TOKEN or RELAY_KEY too.
    Orders are only taken while the trailer is live: tb-where /where says open:true (cached 60 s).
    Kiosk carts (no source) never come through here.                                              */
-import { norm } from "./pricebook.js";
+import { norm, isChoice } from "./pricebook.js";
 import { checkoutConfigured } from "./relay.js";
 import { readStationStockOverlay } from "./kitchen-sync.js";
 
@@ -107,7 +107,7 @@ export function soldOutProblem(lines, control, menu) {
       const mn = norm(m);
       if (normIngs.has(mn)) return { line: i, what: m };
       for (const cat of cats) for (const o of cat.options)
-        if (opts.has(o.key + ":" + m) && o.choices.some(ch => ch.name === m)) return { line: i, what: m };
+        if (o.choices.some(ch => opts.has(o.key + ":" + ch.name) && isChoice(o, ch, m))) return { line: i, what: m };
     }
   }
   return null;

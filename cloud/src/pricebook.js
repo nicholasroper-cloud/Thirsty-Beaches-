@@ -13,6 +13,9 @@
 
 export const norm = s => String(s || "").normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
 const MAX_STEPS = 50000;
+/* Is `mod` this choice, as the kiosk writes it on an order? A puree arrives as "Peach Puree" (modText() in drink-kiosk.html);
+   the bare name is still accepted from a kiosk that has not updated yet. */
+export const isChoice = (o, ch, mod) => ch.name === mod || (o.key === "puree" && ch.name + " Puree" === mod);
 
 /* All prices (cents, excluding the base) that `mods` can add up to under the kiosk's rules:
    mods come in option-group order (single groups: at most one, multi groups: any number,
@@ -35,7 +38,7 @@ function kioskModTotals(mods, options, upsells, noteOk) {
     const o = options[g];
     go(i, g + 1, [], sum);                                         // this group is finished
     if (i < mods.length && !used.includes(mods[i])) {
-      const ch = o.choices.find(c => c.name === mods[i]);
+      const ch = o.choices.find(c => isChoice(o, c, mods[i]));
       if (ch) {
         if (o.multi) go(i + 1, g, used.concat(mods[i]), sum + ch.d);
         else go(i + 1, g + 1, [], sum + ch.d);
@@ -58,7 +61,7 @@ export function kioskCandidates(line, menu) {
   const totals = new Set();
   let found = false;
   const allChoiceNames = new Set();
-  for (const c of Object.values(menu.cats)) for (const o of c.options) for (const ch of o.choices) allChoiceNames.add(norm(ch.name));
+  for (const c of Object.values(menu.cats)) for (const o of c.options) for (const ch of o.choices) { allChoiceNames.add(norm(ch.name)); if (o.key === "puree") allChoiceNames.add(norm(ch.name + " Puree")); }
   for (const u of menu.upsells) allChoiceNames.add(norm(u.mod));
   const noNotes = () => false;
 

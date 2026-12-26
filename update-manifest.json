@@ -1,23 +1,23 @@
 {
-  "version": 51,
+  "version": 52,
   "files": [
     {
       "path": "drink-kiosk.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk.html?v=f83fab3839ca",
-      "sha256": "f83fab3839caffef7066ac546a8e9b055c754ad66cf7fe67d2ec9113c8864ea2",
-      "size": 329914
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk.html?v=e54aa541d742",
+      "sha256": "e54aa541d742a42a92dcdd4581dd59b9d76d9db6076e1f232fe670784c24c2cf",
+      "size": 330264
     },
     {
       "path": "drink-kiosk-light.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk-light.html?v=f83fab3839ca",
-      "sha256": "f83fab3839caffef7066ac546a8e9b055c754ad66cf7fe67d2ec9113c8864ea2",
-      "size": 329914
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk-light.html?v=e54aa541d742",
+      "sha256": "e54aa541d742a42a92dcdd4581dd59b9d76d9db6076e1f232fe670784c24c2cf",
+      "size": 330264
     },
     {
       "path": "make-station.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/make-station.html?v=fba86fcb8be1",
-      "sha256": "fba86fcb8be1d42f745b471e719788064c1af943a261299d34d1bce0a3f930ec",
-      "size": 135806
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/make-station.html?v=553305573602",
+      "sha256": "553305573602ec4ed1a1ec000f30b3724ab4954b98aede1dee9502ab8e2c2fae",
+      "size": 135913
     },
     {
       "path": "pickup-board.html",
@@ -231,9 +231,9 @@
     },
     {
       "path": "quote.js",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/quote.js?v=68e91ceaa305",
-      "sha256": "68e91ceaa305a39acda7e39b7c3e59d4b3f61a5668e62859652566e527e9e8dd",
-      "size": 15111
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/quote.js?v=9452e39ce47a",
+      "sha256": "9452e39ce47a1a9ec6acfca08a9f6ada67e4a22a7d08bc18d5969cbc473fc3ee",
+      "size": 15189
     },
     {
       "path": "catalog-map.json",

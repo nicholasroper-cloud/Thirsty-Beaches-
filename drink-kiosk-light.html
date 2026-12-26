@@ -2654,7 +2654,7 @@ function snapToLine(d){
   if(d.topper && !/^nothing$/i.test(d.topper)){ const m=SNAP_MAP.topper[d.topper]; if(!(m && put(m[0],m[1]))) notes.push(d.topper+" garnish"); }
   let unit=item.price; const mods=[];
   cat.options.forEach(o=>{ const v=sel[o.key];
-    if(o.multi){ v.forEach(n=>{ const ch=o.choices.find(c=>c.name===n); if(ch){ unit+=ch.d; mods.push(n); } }); }
+    if(o.multi){ v.forEach(n=>{ const ch=o.choices.find(c=>c.name===n); if(ch){ unit+=ch.d; mods.push(modText(o,n)); } }); }
     else if(v){ const ch=o.choices.find(c=>c.name===v); if(ch){ unit+=ch.d; mods.push(v); } } });
   sel._notes = notes.map(n=>n.replace(/[<>]/g,"").slice(0,40));
   mods.push(...sel._notes);
@@ -3060,12 +3060,15 @@ function openItem(catKey,itemId){
   $("#overlay").classList.add("show");
 }
 
+/* Peach and Raspberry are both a syrup and a puree. The order text carries names only, so a puree says so; the Make Station and the phone price
+   check (cloud/src/pricebook.js) read this exact form. No accent: the station's norm() drops accented letters. */
+const modText = (o,name) => o.key==="puree" ? name+" Puree" : name;
 /* The one place a line's price and add-on list come from its selections. Upsells write into `sel` too, so Edit keeps them. */
 function calcSel(catKey,basePrice,sel,nick){
   let unit = basePrice; const mods = [];
   MENU[catKey].options.forEach(o=>{
     const v = sel[o.key];
-    if(o.multi){ (v||[]).forEach(name=>{ const ch=o.choices.find(c=>c.name===name); if(ch) unit+=ch.d; mods.push(name); }); }
+    if(o.multi){ (v||[]).forEach(name=>{ const ch=o.choices.find(c=>c.name===name); if(ch) unit+=ch.d; mods.push(modText(o,name)); }); }
     else if(v){ const ch=o.choices.find(c=>c.name===v); if(ch) unit+=ch.d; mods.push(v); }
   });
   if(Array.isArray(sel._notes)) mods.push(...sel._notes);                       // $0 note mods from a Snap-a-pic line survive an edit

@@ -101,7 +101,7 @@ function createQuoteApi(d) {
           const ch = o.choices[idx];
           const el = ch.clover && table.modifiers[ch.clover];
           if (!el) { unmapped.push(`mod ${raw.catKey}/${o.key}/${name}`); lineOk = false; continue; }
-          unit += el.price; modNames.push(name); modIds.push(ch.clover);
+          unit += el.price; modNames.push(o.key === "puree" ? name + " Puree" : name); modIds.push(ch.clover);   // same text as the kiosk's modText()
           if (o.key === "size") {
             sizeIdx = idx;
             const prev = idx > 0 ? o.choices[idx - 1] : null;
