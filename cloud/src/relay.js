@@ -1,19 +1,18 @@
-/* The Salty Dog Tags relay (saltydogtags.com/api/relay): lets this Worker use the Clover Hosted Checkout key
-   and the phone alerts that the Salty Dog Tags site already has, instead of setting up its own.
+/* The Salty Dog Tags relay (saltydogtags.com/api/relay): lets this Worker use the phone alerts that the Salty Dog Tags
+   site already has, instead of setting up its own. Checkouts do NOT go through it: it is switched off there until
+   Salty Dog Tags takes cards, and it drops the sales tax. "Pay on my phone" needs our own CLOVER_ECOMM_TOKEN.
      RELAY_KEY  secret, the shared key; set by the "Set up relay key" workflow (thirsty-beaches-website repo)
      RELAY_URL  optional, default https://saltydogtags.com/api/relay
-   Our own settings always win: CLOVER_ECOMM_TOKEN means checkouts go straight to Clover, and any notify.js
+   Our own settings always win: any notify.js
    channel (NTFY_TOPIC, Pushover, Twilio) means alerts never go through the relay.
    Never logs or returns the key.                                                                              */
 
 const DEFAULT_URL = "https://saltydogtags.com/api/relay";
-export const RELAY_LIMITS = { items: 30, cents: 20000 };      // the relay's own hard limits (functions/api/relay.js)
 
 const relayKey = env => (typeof env.RELAY_KEY === "string" ? env.RELAY_KEY.trim() : "");
 export const relayOn = env => relayKey(env).length >= 32;
-/* Checkouts: our own Hosted Checkout key, or the relay. */
-export const checkoutConfigured = env => !!env.CLOVER_ECOMM_TOKEN || relayOn(env);
-export const checkoutViaRelay = env => !env.CLOVER_ECOMM_TOKEN && relayOn(env);
+/* Checkouts: only with our own Hosted Checkout key. */
+export const checkoutConfigured = env => !!String(env.CLOVER_ECOMM_TOKEN || "").trim();
 
 /* POST one request to the relay. -> {status, data}; status 0 when it couldn't be reached. Never throws. */
 export async function relayPost(env, payload, ms = 9000) {

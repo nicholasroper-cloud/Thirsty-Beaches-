@@ -2,6 +2,9 @@
    Talks server-side to worker-tb-where (Secret Menu, 4-char claims, Group Drink Drops, 86 stock, Order Up webhook)
    and Salty Dog Tags (/api/tags-pickup) so secrets never reach the browser and failures never stall the make screen. */
 
+import { mapOne } from "./stock-map.js";
+import { KIOSK_MENU } from "./kiosk-menu.js";
+
 const DEFAULT_WHERE_ORIGIN = "https://tb-where.nicholasroper.workers.dev";
 const DEFAULT_SDT_PICKUP_URL = "https://saltydogtags.com/api/tags-pickup";
 
@@ -49,16 +52,23 @@ export async function readStationStockOverlay(env) {
     if (!env || !env.STATE) return { items: [], ingredients: [], updatedAt: null };
     const d = await env.STATE.get("stock86_override", "json");
     if (d && Array.isArray(d.items) && Array.isArray(d.ingredients)) return d;
-  } catch {}
+  } catch { return { items: [], ingredients: [], updatedAt: null, failed: true }; }        // could not be read is not the same as "nothing is out"
   return { items: [], ingredients: [], updatedAt: null };
 }
 
+/* `applied` = what the kiosk and phone menus hide for this name; 0 and 0 means they cannot, and the make station says so. */
 export async function toggleStationStock(env, body) {
+  const r = await toggleStock(env, body);
+  if (r.body.ok) { const m = mapOne(r.body.kind === "ingredients" ? "ingredient" : "item", r.body.name, KIOSK_MENU); r.body.applied = { drinks: m.soldOut.length, options: m.soldOutOptions.length }; }
+  return r;
+}
+async function toggleStock(env, body) {
   const kind = body && body.kind === "ingredient" ? "ingredients" : "items";
   const name = String((body && body.name) || "").trim().toLowerCase().replace(/[^a-z0-9 '&-]/g, "").slice(0, 60);
   if (!name) return { status: 400, body: { error: "bad-name" } };
 
   const cur = await readStationStockOverlay(env);
+  if (cur.failed) return { status: 503, body: { error: "try-again" } };                         // never overwrite the list with one name
   const set = new Set(cur[kind]);
   let out;
   if (typeof body.out === "boolean") {

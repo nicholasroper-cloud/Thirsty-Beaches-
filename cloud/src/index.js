@@ -10,7 +10,8 @@
    Also public: "Order ahead" (/order page, /api/order-ahead, /api/control; see order-ahead.js). */
 
 import { handleOrderAhead } from "./order-ahead.js";
-import { handleQr } from "./qr.js";
+import { handleQr, paidAfterCancel } from "./qr.js";
+import { handleLgOrder } from "./lg-order.js";
 import { cloverGet, getCatalog } from "./clover.js";
 import { REPORT_CRON, runDailyReport, handleReport } from "./report.js";
 import { MONITOR_CRON, runMonitor, handleMonitor } from "./monitor.js";
@@ -67,6 +68,8 @@ async function getOrders(env, st) {
     if (!lines.length || o.createdTime < lookback) continue;
     const gate = ticketGate(o, (env.KIOSK_ORDER_TYPE_ID || "").trim());
     if (!gate.show) continue;                                                      // TBK:PENDING and shell orders never reach the make screen or the board
+    if (!gate.badge && (o.paymentState || "").toUpperCase() === "PAID" && await paidAfterCancel(env, lines))
+      gate.badge = { kind: "DOUBLE", text: "⚠ PAID LATE", long: "PAID AFTER CANCEL: did they order again? Refund one" };
     const who = parseCustomer(o);
     list.push({ id: o.id, ticket: String(seqs.get(o.id)), seq: seqs.get(o.id), ref: o.id.slice(-4).toUpperCase(), created: o.createdTime, state: o.state || "",
       paid: gate.paid !== undefined ? gate.paid : (o.paymentState || "").toUpperCase() === "PAID", badge: gate.badge || null, customer: who.name, source: who.source, total: o.total || 0,
@@ -112,6 +115,7 @@ export default {
       const res = await handleQr(req, env, url);
       if (res) return res;
     }
+    if (p === "/api/lg/order") return handleLgOrder(req, env);   // the LG screen's "Pay at the window" (its own key)
     if (p === "/api/report") {                                  // owner: daily sales numbers (report.js)
       // The owner app (GitHub Pages) reads this from the browser with the key in the X-Key header.
       const ownerCors = OWNER_ORIGINS.has(req.headers.get("origin") || "");

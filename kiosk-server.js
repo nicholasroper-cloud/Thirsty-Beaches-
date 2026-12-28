@@ -863,6 +863,24 @@ async function checkQuiet() {
   finally { clearTimeout(t); }
 }
 
+/* ---- Sold out on the make station (station Worker GET /api/control, "station" part), every ~30 s ----
+   Offline = keep the last answer: something marked out stays out. Restart while offline = the owner's list only, until the next answer. */
+const STATION_CONTROL_URL = (process.env.STATION_CONTROL_URL || "https://station.thirstybeaches.com/api/control").trim();
+let stationStock = null;
+async function checkStationStock() {
+  if (!STATION_CONTROL_URL || STATION_CONTROL_URL === "off") return;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 10000);
+  try {
+    const r = await fetch(bust(STATION_CONTROL_URL), { signal: ctl.signal });
+    if (!r.ok) throw new Error(`${r.status}`);
+    const s = (await r.json() || {}).station;
+    if (!s || !Array.isArray(s.soldOut) || !Array.isArray(s.soldOutOptions)) return;      // an older station: nothing to add
+    if (JSON.stringify(s) !== JSON.stringify(stationStock)) console.log(`Make station sold out: ${s.soldOut.length} drinks, ${s.soldOutOptions.length} options`);
+    stationStock = { soldOut: s.soldOut, soldOutOptions: s.soldOutOptions };
+  } catch (e) { /* offline: keep the last answer */ }
+  finally { clearTimeout(t); }
+}
+
 let settingsErrKey = "", commandErrKey = "";
 function applyRemoteSettings(raw) {
   const { settings, errors } = lib.validateSettings(raw);
@@ -1124,7 +1142,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && pathname === "/version") return sendJSON(res, 200, { v: versionTag() });
   // local diagnostics (the server only listens on 127.0.0.1): the same report the heartbeat sends
   if (req.method === "GET" && pathname === "/kiosk-status") return sendJSON(res, 200, heartbeatPayload());
-  if (req.method === "GET" && pathname === "/control") return sendJSON(res, 200, lib.controlPublic(controlCache, controlCache ? Date.now() - controlFetchedAt : null, kioskQuiet));
+  if (req.method === "GET" && pathname === "/control") return sendJSON(res, 200, lib.controlPublic(controlCache, controlCache ? Date.now() - controlFetchedAt : null, kioskQuiet, stationStock));
 
   if (req.method === "GET" && pathname.startsWith("/assets/")) {
     if (pathname.includes("\0") || pathname.includes("\\")) return send(res, 400, "bad request");
@@ -1407,6 +1425,7 @@ if (UPDATE_URL) {
 if (CONTROL_URL) {
   console.log(`Remote control ON — polling ${CONTROL_URL} every 90s (sold-out, specials, settings, commands)`);
   checkControl();                                     // fetch once at boot
+  checkStationStock(); setInterval(checkStationStock, parseInt(process.env.TB_STATION_STOCK_MS || "", 10) || 30000).unref();
   setInterval(checkControl, parseInt(process.env.TB_CONTROL_MS || "", 10) || 90000);   // then every 90s
 } else {
   console.log("Remote sold-out OFF — set CONTROL_URL in kiosk-config.env to enable.");

@@ -35,7 +35,8 @@ const KIOSK_FILES = [
   "kiosk-server.js", "kiosk-lib.js", "kiosk-supervisor.js", "flex-pay.js", "pay-journal.js", "pay-routes.js", "catalog.js", "quote.js", "arcade-routes.js", "catalog-map.json", "tools/pay-resolve.js", "PAY-RUNBOOK.txt", "addons.json", "package.json", "package-lock.json",
   "clover-menu-server.js", "clover-menu-server.next.js",
   "Run-Kiosk.bat", "Stop-Kiosk.bat", "Debug-Kiosk.bat", "Fix-And-Run.bat", "Install-AutoStart.bat", "Remove-AutoStart.bat",
-  "assets/cup-80s-shell.webp", "assets/cup-80s-cream.png", "assets/cup-80s-liquid.png", "assets/logo-480.webp",
+  "assets/cup-80s-shell.webp", "assets/cup-80s-cream.png", "assets/cup-80s-liquid.png", "assets/logo-480.webp", "assets/logo-720.webp",
+  ...(fs.existsSync(path.join(ROOT, "assets/drinks")) ? fs.readdirSync(path.join(ROOT, "assets/drinks")).filter(f => /^[a-z0-9-]+\.webp$/.test(f)).sort().map(f => "assets/drinks/" + f) : []),
   "kiosk/boardwalk-slots.html", "kiosk/boardwalk-slots.css", "kiosk/boardwalk-slots.js", "kiosk/audio-bank.js", "kiosk/arcade-menu.json", "kiosk/arcade-session.json", "kiosk/arcade-rules.json", "kiosk/audio/README.txt", "kiosk/audio/bgm/miami-beach-80s.wav",   // the /arcade page (linked from the ordering and attract screens since v40; one visit is limited by arcade-session.json)
   "READ-ME-FIRST.txt", "remote-update-SETUP.txt",
   "kiosk-lockdown/Setup-Appliance.ps1", "kiosk-lockdown/Uninstall-Appliance.ps1", "kiosk-lockdown/READ-ME-APPLIANCE.txt",

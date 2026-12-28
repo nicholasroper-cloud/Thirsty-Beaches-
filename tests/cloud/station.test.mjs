@@ -155,7 +155,7 @@ orders[148].note = "Sam — Kiosk order #777";
   assert.ok(Array.isArray(exRes.secretMenu) && exRes.secretMenu.length >= 5, "secret menu fallback always present");
   assert.ok(exRes.stock.ingredients.includes("coconut cream"), "extras returns live 86 stock");
   const ctlRes = await (await call(e, "/api/control")).json();
-  assert.ok(ctlRes.soldOutOptions.includes("coconut cream"), "Order Ahead /api/control merges live Kitchen Board 86 overlay");
+  assert.ok(ctlRes.soldOutOptions.includes("cream:Coconut Cream") && ctlRes.soldOut.length > 3, "/api/control turns the Kitchen Board 86 list into menu ids (stock-map.js)");
 
   // Dual-pickup matching (explicit #SDT- note, VIP code, and customer name)
   const pickups = [

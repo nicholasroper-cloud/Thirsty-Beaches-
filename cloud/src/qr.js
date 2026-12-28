@@ -3,18 +3,21 @@
      POST /api/qr          -> checks the cart, creates a Clover Hosted Checkout, returns {ref, payUrl, total, expires}
      GET  /api/qr/<ref>    -> {status:'pending'|'paid'|'ready'|'expired', ticket, total, ...}
      GET  /api/qr/<ref>/punch -> {url, drinks}: punch-card link for a paid order (punch.js; 503 punch-off without PUNCH_KEY)
+     POST /api/qr/<ref>/cancel {force} -> the kiosk's Cancel: {cancelled, opened} (see cancelQr)
+     GET  /r/<ref>/pay     -> on to Clover's payment page, unless the order was cancelled
      GET  /r/<ref>         -> the customer's phone page (pay button + "your drink is ready" tracker)
    Payment is detected by polling Clover REST orders for a line item whose note carries KQ-<ref>
    (the merchant's one checkout webhook belongs to Salty Dog Tags). Money is only ever charged
-   at the price computed by pricebook.js. Needs secrets CLOVER_API_TOKEN (REST, read) and either
-   CLOVER_ECOMM_TOKEN (Hosted Checkout private key) or RELAY_KEY (the checkout is then made with the
-   Salty Dog Tags site's key through its relay, see relay.js); with neither the feature is off.   */
+   at the price computed by pricebook.js plus the sales tax set in Clover (tax.js). Needs secrets CLOVER_API_TOKEN
+   (REST, read) and CLOVER_ECOMM_TOKEN (Hosted Checkout private key). "enabled" means it can really charge: key set and
+   not refused by Clover, and a default sales tax found (phone-pay.js).   */
 import { KIOSK_MENU } from "./kiosk-menu.js";
 import { kioskCandidates, cloverCandidates, buildCloverBook, pickPrice } from "./pricebook.js";
 import { seqForOrder, doneAt } from "./ticket.js";
 import { phonePage } from "./phone-page.js";
-import { onlineGate, onlineAfterPricing, trailerStatus } from "./order-ahead.js";
-import { checkoutConfigured, checkoutViaRelay, relayPost, RELAY_LIMITS } from "./relay.js";
+import { onlineGate, onlineAfterPricing, trailerStatus, lgGate, soldOutGate } from "./order-ahead.js";
+import { unitTax } from "./tax.js";
+import { noteKeyRefused, phonePay } from "./phone-pay.js";
 import { punchFor, punchOn } from "./punch.js";
 
 const REF_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";          // no 0/O/1/I/L
@@ -32,7 +35,6 @@ const ALLOWED_ORIGINS = new Set([
 export const qrMemo = { inv: null, invAt: 0, orders: null, lastCheck: new Map() };   // per-isolate caches
 
 const stationOrigin = env => (env.STATION_ORIGIN || "https://station.thirstybeaches.com").replace(/\/+$/, "");
-const qrOn = env => checkoutConfigured(env) && env.QR_ENABLED !== "0";
 
 function cors(req, extra = {}) {
   const h = { "content-type": "application/json", "cache-control": "no-store", vary: "Origin", ...extra };
@@ -155,7 +157,8 @@ async function rateLimited(env, req) {
 }
 
 async function createQr(req, env) {
-  if (!qrOn(env)) return jsonC(req, { error: "qr-off" }, 503);
+  const pay = await phonePay(env);
+  if (!pay.ok) return jsonC(req, { error: "qr-off", why: pay.why }, 503);
   const origin = req.headers.get("origin");
   if (origin && !ALLOWED_ORIGINS.has(origin)) return jsonC(req, { error: "origin not allowed" }, 403);
   const raw = await req.text();
@@ -168,6 +171,12 @@ async function createQr(req, env) {
     if (g) return jsonC(req, g.body, g.status);
     if (!cleanName(body.name)) return jsonC(req, { error: "name-required" }, 400);
   }
+  const lg = !!body && body.source === "lg";                         // the LG StanbyME screen: only while the trailer is open
+  if (lg) {
+    const g = await lgGate(env);
+    if (g) return jsonC(req, g.body, g.status);
+    if (!cleanName(body.name)) return jsonC(req, { error: "name-required" }, 400);
+  }
   if (await rateLimited(env, req)) return jsonC(req, { error: "rate-limited" }, 429);
 
   const v = await validateCart(env, body);
@@ -176,29 +185,27 @@ async function createQr(req, env) {
     const g = await onlineAfterPricing(env, v.lines, KIOSK_MENU);
     if (g) return jsonC(req, g.body, g.status);
   }
+  if (lg) {
+    const g = await soldOutGate(env, v.lines, KIOSK_MENU);
+    if (g) return jsonC(req, g.body, g.status);
+  }
 
   const name = cleanName(body.name);
   const ref = makeRef();
   const created = Date.now();
   const lineItems = [];
-  for (const l of v.lines) for (let q = 0; q < l.qty; q++) lineItems.push({ name: lineName(l), price: l.price, unitQty: 1 });   // one line per drink, like the local server
+  for (const l of v.lines) for (let q = 0; q < l.qty; q++) lineItems.push({ name: lineName(l), price: l.price, unitQty: 1, ...(pay.rates.length ? { taxRates: pay.rates } : {}) });   // one line per drink, like the local server
   lineItems[0].note = online ? `KQ-${ref} · Online · ${name}` : `KQ-${ref} · ${name || "Kiosk"}`;
-  const total = v.lines.reduce((a, l) => a + l.price * l.qty, 0);
+  const subtotal = v.lines.reduce((a, l) => a + l.price * l.qty, 0);
+  const tax = v.lines.reduce((a, l) => a + unitTax(l.price, pay.rates) * l.qty, 0), total = subtotal + tax;
   const checkout = {
     customer: { firstName: name || "Kiosk" },
     shoppingCart: { lineItems },
     redirectUrls: { success: `${site}/r/${ref}?paid=1`, failure: `${site}/r/${ref}?failed=1` },
     tips: { enabled: env.TIPS === "1" || env.TIPS === "true" },
   };
-  const viaRelay = checkoutViaRelay(env);
-  if (viaRelay && lineItems.length > RELAY_LIMITS.items) return jsonC(req, { error: "too-big", max: RELAY_LIMITS.items }, 400);
-  if (viaRelay && total > RELAY_LIMITS.cents) return jsonC(req, { error: "too-big" }, 400);
   let data, status = 0;
-  if (viaRelay) {                                                    // Salty Dog Tags' Hosted Checkout key, same merchant
-    const res = await relayPost(env, { kind: "checkout", lineItems, customer: checkout.customer, redirectUrls: checkout.redirectUrls,
-      tips: checkout.tips, merchantId: env.CLOVER_MERCHANT_ID });
-    status = res.status; data = res.data;
-  } else try {
+  try {
     const r = await fetch(`${env.CLOVER_BASE_URL || "https://api.clover.com"}/invoicingcheckoutservice/v1/checkouts`, {
       method: "POST",
       headers: { accept: "application/json", "content-type": "application/json", "X-Clover-Merchant-Id": env.CLOVER_MERCHANT_ID, authorization: "Bearer " + env.CLOVER_ECOMM_TOKEN },
@@ -211,17 +218,18 @@ async function createQr(req, env) {
   let hrefOk = false;
   try { const u = new URL(data && data.href); hrefOk = u.protocol === "https:" && (u.hostname === "clover.com" || u.hostname.endsWith(".clover.com")); } catch {}
   if (status < 200 || status >= 300 || !hrefOk || !data.checkoutSessionId) {
-    console.error("QR checkout failed", viaRelay ? "(relay)" : "", status, JSON.stringify(data).slice(0, 300));
+    console.error("QR checkout failed", status, JSON.stringify(data).slice(0, 300));
+    if (status === 401 || status === 403) await noteKeyRefused(env);          // the key is wrong: stop offering phone pay for a while
     return jsonC(req, { error: "checkout-failed" }, 502);
   }
   let expires = typeof data.expirationTime === "number" ? (data.expirationTime < 1e12 ? data.expirationTime * 1000 : data.expirationTime) : Date.parse(data.expirationTime || "");
   if (!isFinite(expires) || expires < created || expires > created + SESSION_MS + 60000) expires = created + SESSION_MS;
-  const rec = { sid: data.checkoutSessionId, href: data.href, total, name, created, expires, status: "pending",
+  const rec = { sid: data.checkoutSessionId, href: data.href, subtotal, tax, total, name, created, expires, status: "pending",
     lines: v.lines.map(l => ({ name: l.name, mods: l.mods, qty: l.qty, price: l.price })) };
   if (online) { rec.source = "online"; rec.pickup = (await trailerStatus(env)).label || ""; }
   await env.STATE.put("qr:" + ref, JSON.stringify(rec), { expirationTtl: 86400 });
-  if (online) return jsonC(req, { ref, payUrl: `${site}/r/${ref}`, checkoutUrl: data.href, total, expires });   // the phone goes straight to Clover
-  return jsonC(req, { ref, payUrl: `${site}/r/${ref}`, total, expires });
+  if (online) return jsonC(req, { ref, payUrl: `${site}/r/${ref}`, checkoutUrl: data.href, subtotal, tax, total, expires });   // the phone goes straight to Clover
+  return jsonC(req, { ref, payUrl: `${site}/r/${ref}`, subtotal, tax, total, expires });
 }
 
 /* Find the Clover order the hosted checkout made for this ref. Paid only when Clover says so. */
@@ -243,7 +251,7 @@ async function findPaidOrder(env, ref, rec) {
     const paidState = String(o.paymentState || "").toUpperCase() === "PAID";
     const paidSum = (((o.payments || {}).elements) || []).filter(p => String(p.result || "").toUpperCase() === "SUCCESS")
       .reduce((a, p) => a + (+p.amount || 0), 0);
-    return { orderId: o.id, paid: paidState || paidSum >= rec.total };
+    return { orderId: o.id, paid: paidState || paidSum >= (rec.subtotal || rec.total) };   // Clover may round the tax a cent differently
   }
   return null;
 }
@@ -253,10 +261,10 @@ export async function qrStatus(env, ref, opts = {}) {
   const rec = await env.STATE.get(key, "json");
   if (!rec) return null;
   const now = Date.now();
-  if (rec.status === "pending") {
+  if (rec.status === "pending" || rec.status === "cancelled") {        // cancelled: a payment page left open can still be paid until it times out
     const age = now - rec.created;
     const last = qrMemo.lastCheck.get(ref) || 0;
-    const due = now - last >= CHECK_EVERY_MS || now < last;          // (now < last: clock moved back)
+    const due = opts.fresh || now - last >= CHECK_EVERY_MS || now < last;          // (now < last: clock moved back)
     let checked = false;
     if (due || age >= EXPIRE_MS) {                                  // always one fresh look before calling it expired
       qrMemo.lastCheck.set(ref, now);
@@ -282,7 +290,8 @@ export async function qrStatus(env, ref, opts = {}) {
     const at = opts.done ? (opts.done[rec.orderId] || 0) : await doneAt(env, rec.orderId);
     if (at) { status = "ready"; readyAt = at; }
   }
-  return { rec, status, readyAt };
+  const opened = status === "expired" && !!(await env.STATE.get("qro:" + ref));    // a phone was on the payment page: don't promise "nothing was charged"
+  return { rec, status, readyAt, opened };
 }
 
 function publicView(ref, s) {
@@ -291,8 +300,53 @@ function publicView(ref, s) {
   const v = { ref, status: s.status, ticket: (s.status === "paid" || s.status === "ready") ? r.ticket : null, total: r.total,
     name: r.name || "", items, created: r.created, expires: r.expires, readyAt: s.readyAt };
   if (r.source === "online") { v.online = true; v.pickup = r.pickup || ""; }
-  if (s.status === "pending") v.href = r.href;
+  if (r.tax) { v.subtotal = r.subtotal; v.tax = r.tax; }
+  if (s.opened) v.opened = true;
+  if (s.status === "pending") v.href = "/r/" + ref + "/pay";
   return v;
+}
+
+/* Cancel on the kiosk. Clover has no "close this checkout" call, so the page stays payable for about 15 minutes once a phone has it
+   open. Two marks settle who came first: "qrc:<ref>" (Cancel was tapped) is written before "qro:<ref>" (a phone went to Clover) is read,
+   and goPay does it the other way round. Never opened = cancelled for certain. Opened = the kiosk asks the customer first.
+   "qrx:<ref>" is written only by a cancel that went through: Pay stops working for good, and a payment that still comes in is flagged to
+   the crew. It has its own key because another Cloudflare location may still hold the old order record and write it back. One write per mark, no deletes:
+   KV allows about one write a second per key, and repeated calls to these public routes must not use up the day's writes. */
+async function cancelQr(req, env, ref) {
+  const key = "qr:" + ref, first = await env.STATE.get(key, "json");
+  if (!first) return { status: 404, body: { error: "not-found" } };
+  let force = false;
+  try { force = (await req.json()).force === true; } catch {}
+  if (first.status === "pending" && !(await env.STATE.get("qrc:" + ref))) await env.STATE.put("qrc:" + ref, "1", { expirationTtl: 86400 });
+  const s = await qrStatus(env, ref, { fresh: true });
+  if (s.status === "paid" || s.status === "ready") return { status: 200, body: { cancelled: false, ...publicView(ref, s) } };
+  const opened = !!(await env.STATE.get("qro:" + ref));
+  if (opened && !force && s.status === "pending") return { status: 200, body: { cancelled: false, opened: true, status: "pending" } };
+  if (s.status === "pending") { await env.STATE.put("qrx:" + ref, "1", { expirationTtl: 86400 }); s.rec.status = "cancelled"; await env.STATE.put(key, JSON.stringify(s.rec), { expirationTtl: 86400 }); }
+  return { status: 200, body: { cancelled: true, opened, status: s.rec.status } };                       // timed out counts too: nobody can pay it any more
+}
+/* The phone's Pay button. A phone that was already on Clover's page may go back to it until the cancel really went through. */
+async function goPay(env, ref, site) {
+  const rec = await env.STATE.get("qr:" + ref, "json");
+  const back = `${site}/r/${ref}`;
+  if (!rec || rec.status !== "pending" || Date.now() >= rec.expires || await env.STATE.get("qrx:" + ref)) return Response.redirect(back, 302);
+  if (!(await env.STATE.get("qro:" + ref))) {
+    await env.STATE.put("qro:" + ref, "1", { expirationTtl: 86400 });
+    if (await env.STATE.get("qrc:" + ref)) return Response.redirect(back, 302);
+  }
+  return new Response(null, { status: 302, headers: { location: rec.href, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
+}
+/* The make station's list: was this order cancelled at the kiosk and then paid on the phone anyway? */
+const lateMemo = new Map();
+export async function paidAfterCancel(env, lines) {
+  for (const li of lines || []) {
+    const m = /\bKQ-([ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8})\b/.exec(String(li.note || ""));
+    if (!m) continue;
+    const seen = lateMemo.get(m[1]);                                  // a "no" is asked again after 30 s: the mark may still be on its way
+    if (!seen || (!seen.late && Date.now() - seen.at > 30000)) { if (lateMemo.size > 1000) lateMemo.clear(); lateMemo.set(m[1], { late: !!(await env.STATE.get("qrx:" + m[1]).catch(() => null)), at: Date.now() }); }
+    return lateMemo.get(m[1]).late;
+  }
+  return false;
 }
 
 export async function handleQr(req, env, url) {
@@ -300,8 +354,16 @@ export async function handleQr(req, env, url) {
   if (req.method === "OPTIONS" && (p === "/api/qr" || p.startsWith("/api/qr/"))) return new Response(null, { status: 204, headers: cors(req) });
   if (p === "/api/qr") {
     if (req.method === "POST") return createQr(req, env);
-    if (req.method === "GET") return qrOn(env) ? jsonC(req, { enabled: true }) : jsonC(req, { error: "qr-off" }, 503);
+    if (req.method === "GET") { const pay = await phonePay(env); return pay.ok ? jsonC(req, { enabled: true }) : jsonC(req, { error: "qr-off", why: pay.why }, 503); }
     return jsonC(req, { error: "method" }, 405);
+  }
+  if (p.startsWith("/api/qr/") && p.endsWith("/cancel")) {
+    if (req.method !== "POST") return jsonC(req, { error: "method" }, 405);
+    const o = req.headers.get("origin"), ref = p.slice(8, -7);
+    if (o && !ALLOWED_ORIGINS.has(o)) return jsonC(req, { error: "origin not allowed" }, 403);
+    if (!REF_RE.test(ref)) return jsonC(req, { error: "not-found" }, 404);
+    const r = await cancelQr(req, env, ref);
+    return jsonC(req, r.body, r.status);
   }
   if (p.startsWith("/api/qr/")) {
     if (req.method !== "GET") return jsonC(req, { error: "method" }, 405);
@@ -317,6 +379,10 @@ export async function handleQr(req, env, url) {
     const s = await qrStatus(env, ref);
     if (!s) return jsonC(req, { error: "not-found" }, 404);
     return jsonC(req, publicView(ref, s));
+  }
+  if (/^\/r\/[^/]+\/pay$/.test(p)) {
+    const ref = p.slice(3, -4);
+    return REF_RE.test(ref) && req.method === "GET" ? goPay(env, ref, stationOrigin(env)) : new Response("Not found", { status: 404 });
   }
   if (p.startsWith("/r/")) {
     const ref = p.slice(3).replace(/\/$/, "");

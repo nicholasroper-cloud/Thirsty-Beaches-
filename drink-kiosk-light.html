@@ -574,6 +574,9 @@
   .sheet-hd .art .cicon{width:84%;height:84%;display:flex;}
   .cart-line .art .cicon{width:90%;height:90%;display:flex;}
   .card .art .dimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:none;animation:none;z-index:3;}
+  .card .art:has(.dimg){aspect-ratio:1/1;background:#1B0538;}
+  .card:hover .art .dimg{transform:none;}
+  .picnote{text-align:center;color:var(--ink-soft);font-size:clamp(15px,1.8vw,20px);margin:26px 0 8px;}
   .card .art .mono{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;margin:0;
     color:rgba(255,255,255,.95);font-family:"Bungee",system-ui,sans-serif;font-weight:900;font-size:clamp(72px,15vw,140px);line-height:1;
     letter-spacing:-.04em;text-shadow:0 8px 28px rgba(0,0,0,.22);pointer-events:none;}
@@ -865,7 +868,10 @@
   #qrpay .qr-timer{font-family:"Archivo",system-ui,sans-serif;font-weight:700;font-size:clamp(16px,2.2vw,22px);color:var(--ink);margin:6px 0 22px;font-variant-numeric:tabular-nums;}
   #qrpay .qr-btn{border:1px solid var(--border-2);background:var(--panel);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;font-weight:700;
     font-size:clamp(16px,2vw,20px);padding:18px 40px;border-radius:16px;cursor:pointer;min-width:min(380px,80vw);}
-  #qrpay[data-state="checking"] .qr-box,#qrpay[data-state="giveup"] .qr-box{display:none;}
+  #qrpay[data-state="checking"] .qr-box,#qrpay[data-state="giveup"] .qr-box,#qrpay[data-state="opened"] .qr-box{display:none;}
+  #qrpay .qr-tax{font-family:"Archivo",system-ui,sans-serif;font-weight:600;color:var(--ink-soft);font-size:clamp(15px,2vw,24px);margin:0 0 4px;}
+  #qrpay .qr-btns{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+  #qrpay .qr-btn[hidden]{display:none;}
   #qrpay[data-state="checking"] .qr-timer,#qrpay[data-state="giveup"] .qr-timer{display:none;}
   @media (orientation:portrait){
     .payfork .btn-primary,.btn-qr{font-size:30px;min-height:150px;border-radius:22px;}
@@ -1275,7 +1281,7 @@
     </div>
   </div>
   <div class="attract-inner">
-    <img src="assets/logo.png?v=logo20261018" alt="Thirsty Beaches. Stay thirsty, beaches." class="attract-logo"
+    <img src="assets/logo-720.webp?v=logo20261018" alt="Thirsty Beaches. Stay thirsty, beaches." class="attract-logo"
          onerror="this.remove();document.getElementById('wordmark').style.display='flex';document.getElementById('tagline').style.display='block';">
     <div class="wordmark" id="wordmark"><span>Thirsty</span><span>Beaches</span></div>
     <p class="tagline" id="tagline" style="display:none">Stay Thirsty, Beaches</p>
@@ -1293,7 +1299,7 @@
 <div class="app">
   <header>
     <div class="brand" role="button" tabindex="0" aria-label="Thirsty Beaches home" onclick="brandTap()">
-      <img src="assets/logo.png?v=logo20261018" alt="Thirsty Beaches" class="logo-img"
+      <img src="assets/logo-480.webp?v=logo20261018" alt="Thirsty Beaches" class="logo-img"
            onerror="this.remove();document.getElementById('brandFallback').style.display='block';">
       <span id="brandFallback" style="display:none;">Thirsty Beaches</span>
     </div>
@@ -1344,7 +1350,7 @@
 <!-- CONFIRM -->
 <div id="confirm">
   <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <img src="assets/logo.png?v=logo20261018" class="confirm-logo" alt="Thirsty Beaches" onerror="this.remove()">
+  <img src="assets/logo-480.webp?v=logo20261018" class="confirm-logo" alt="Thirsty Beaches" onerror="this.remove()">
   <div class="check">✓</div>
   <h2>You're in, Beaches</h2>
   <p id="confirmSub">Your order's on the way — listen for your name at the window.</p>
@@ -1390,7 +1396,7 @@
 <div id="payscreen" data-state="prompt">
   <div class="pay-arrow" id="payArrow" data-side="" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#163a5f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24H10M22 10L8 24l14 14"/></svg></div>
   <div class="pay-dont" id="payDont" role="alert">DON'T PAY AGAIN</div>
-  <img src="assets/logo.png?v=logo20261018" class="pay-logo" alt="Thirsty Beaches" onerror="this.remove()">
+  <img src="assets/logo-480.webp?v=logo20261018" class="pay-logo" alt="Thirsty Beaches" onerror="this.remove()">
   <div class="pay-amount" id="payAmount">$0.00</div>
   <div class="pay-label" id="payLabel">Total with tax</div>
   <div class="pay-ticket" id="payTicket" aria-live="polite"></div>
@@ -1427,13 +1433,15 @@
 <!-- PAY ON MY PHONE — QR to a Clover hosted checkout (station.thirstybeaches.com/api/qr).
      Shown only when the station says phone pay is on. data-state: pending | checking | giveup -->
 <div id="qrpay" data-state="pending" aria-live="polite">
-  <img src="assets/logo.png?v=logo20261018" class="pay-logo" alt="Thirsty Beaches" onerror="this.remove()">
+  <img src="assets/logo-480.webp?v=logo20261018" class="pay-logo" alt="Thirsty Beaches" onerror="this.remove()">
   <h2 class="qr-hl" id="qrHl">Scan with your phone camera</h2>
   <p class="qr-sub" id="qrSub">Pay with Apple Pay, Google Pay or card. Keep the page open: it turns green when your drink is ready.</p>
   <div class="qr-box" id="qrBox"></div>
   <div class="qr-total">Total<b id="qrTotal">$0.00</b></div>
+  <div class="qr-tax" id="qrTax"></div>
   <div class="qr-timer" id="qrTimer"></div>
-  <button class="qr-btn" id="qrCancelBtn" onclick="qrCancel()">Cancel</button>
+  <div class="qr-btns"><button class="qr-btn" id="qrKeepBtn" onclick="qrKeep()" hidden>I'm still paying</button>
+  <button class="qr-btn" id="qrCancelBtn" onclick="qrCancel()">Cancel</button></div>
 </div>
 
 <!-- DESIGN YOUR OWN — AI chip picker (shown only when AI_DESIGN_ENABLED=true + key present) -->
@@ -1479,7 +1487,7 @@
 
 <!-- VIBE READER — camera drink match (age screen first; the photo goes to the AI provider, see the retention notice) -->
 <div id="vibe">
-  <img src="assets/logo.png?v=logo20261018" class="vibe-logo" alt="Thirsty Beaches" onerror="this.remove()">
+  <img src="assets/logo-480.webp?v=logo20261018" class="vibe-logo" alt="Thirsty Beaches" onerror="this.remove()">
   <div class="stage on" id="vibeIntro">
     <h2>What's your vibe?</h2>
     <p>Let the beach read your energy and match you a drink. We take <b>one quick photo</b> to read your vibe.</p>
@@ -1515,7 +1523,7 @@
 
 <!-- SNAP A PIC — AI invents a drink from one photo (age screen first; the photo goes to the AI provider, see the retention notice) -->
 <div id="snap">
-  <img src="assets/logo.png?v=logo20261018" class="snap-logo" alt="Thirsty Beaches" onerror="this.remove()">
+  <img src="assets/logo-480.webp?v=logo20261018" class="snap-logo" alt="Thirsty Beaches" onerror="this.remove()">
   <div class="stage on" id="snapIntro">
     <h2>Snap a pic, we'll pick your drink</h2>
     <p>One quick photo of you, your crew or the view. Our AI reads the colors and the mood and invents a drink just for it.</p>
@@ -1987,6 +1995,10 @@ const SECRET_MENU = { label:"Secret", icon:"🤫", title:"The Secret Menu", blur
 /* Make it a float (the attach prompt): the two caps, the price, and how the mod is named. The Make Station reads "Float: Pineapple soft serve" as a
    soft-serve cap (the group travels with the name); cloud/menu-from-kiosk.js builds the phone-pay price book from this constant. */
 const FLOAT_UPSELL = {price:1.50, prefix:"Float: ", caps:["Pineapple soft serve","Vanilla"]};
+const floatCaps = keep => FLOAT_UPSELL.caps.filter(c => c===keep || !SOLD_OPTS.has("cap:"+c));   // a sold-out soft serve is not offered
+/* DRINK_PICS:BEGIN (generated by tools/kiosk-pictures.py; do not edit by hand) */
+const DRINK_PICS_V = "5df19fb6", DRINK_PICS = new Set(["beached-whale","swole-patrol","cold-front","riptide-float","byo-float","thirst-trap","dirty-secret","nice-coconuts","razzle","sweet-cheeks","upside-down","tropic-hot","sunset-rocks","pour-decisions","butter-me-up","cake-walk","cherry-on-top","cran-do-attitude","dew-or-die","fling-on-the-beach","fruit-loop-lagoon","guava-lava","hula-hottie","just-beachy","no-regrets","one-in-a-melon","peach-please","pink-bikini","salt-life","shark-bait","tan-lines","apple-of-my-thighs","boo-tea-call","cider-beaches","crush-on-you","fall-back-relax","frosty-the-snowcone","ghosted","gourd-vibes-only","harvest-moon","hayride-hottie","jingle-juice","love-potion-no-9","naughty-nice","pumpkin-spice-everything-dirty","sleigh-all-day","spice-spice-beachy","sweater-weather","the-graveyard-shift","witch-better-have-my-candy","berry-breezy","cannonball","flamingle","mango-tango","rash-guard","spa-day","unsinkable","golden-hour","lazy-river","castaway","beach-sting","riptide","sunburn","pearl-diver","beach-buzz","spicy-senorita","the-blue-one","low-tide","adios","wired","wet-wild","skinny","cloud-surfer","lemon-drop-kick","passion-pit","peach-out","pina-collider","main-squeeze","pucker","life-beaches","easy-squeezy","pink-flamingo","dolce","fizzy","feelin-blue","pineapple-express","vanilla-vibes","swirl-power","float-on","whip-it","cloud-nine","salted-caramel-cloud","beach-smores","espresso-yourself","basic-beach","cappa","but-first","beach-bothered","coco-mocha","wake-shake","hot-mess","beach-drip","lil-squirt","shore-temple","sandcastle-shake","beach-ball","mermaid-splash","cotton-candy-cloud","lil-root-beer-float","sharky","fd-candy-sm","fd-candy-md","fd-candy-lg","the-spaceman","midnight-tide","the-undertow","loose-lips"]);
+/* DRINK_PICS:END */
 /* RECIPE_DEFAULTS:BEGIN (generated by tools/sync-recipe-defaults.js; do not edit by hand) */
 const RECIPE_DEFAULTS = {
  "beached-whale":{"cap":"Pineapple soft serve"},
@@ -3019,12 +3031,14 @@ function renderMenu(){
       ${c.items.map((it,i)=>{
         const sold = SOLD_OUT.has(it.id);
         return `<button class="card${sold?' sold':''}" data-cat="${activeCat}" style="animation-delay:${i*45}ms" ${sold?'aria-disabled="true"':`onclick="tapCard(this,'${activeCat}','${it.id}')"`}>
-          <div class="art"><span class="cicon">${drinkIcon(it,activeCat)}</span><img class="dimg" src="assets/drinks/${it.id}.png" alt="" onerror="this.remove()"><span class="pricechip">$${it.price.toFixed(2)}</span>${caffeineFree(activeCat,it)?'<span class="cfbadge">Caffeine-free</span>':''}</div>
+          <div class="art"><span class="cicon">${drinkIcon(it,activeCat)}</span>${drinkPic(it.id)?`<img class="dimg" src="${drinkPic(it.id)}" width="480" height="480" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}<span class="pricechip">$${it.price.toFixed(2)}</span>${caffeineFree(activeCat,it)?'<span class="cfbadge">Caffeine-free</span>':''}</div>
           <h3>${it.name}</h3>
           <p class="desc">${it.desc}</p>
         </button>`; }).join("")}
-    </div>`;
+    </div>${c.items.some(it=>drinkPic(it.id))?'<p class="picnote">Pictures are illustrations. Your drink may look different.</p>':''}`;
 }
+/* The drink's picture (tools/kiosk-pictures.py), or "" = keep the drawn icon */
+function drinkPic(id){ return DRINK_PICS.has(id) ? "assets/drinks/"+id+".webp?v="+DRINK_PICS_V : ""; }
 
 /* ---- item customizer ---- */
 /* Tapped a card: the sheet opens right away (the old 300 ms fly-away made every order feel slow). */
@@ -3101,7 +3115,7 @@ function renderSheet(){
     <div class="opt-group">
       <h4>Soft serve on top <em>added</em></h4>
       <div class="opt-row">
-        ${FLOAT_UPSELL.caps.map(c=>`<button class="opt ${sel._float===c?'sel':''}" aria-pressed="${sel._float===c}" onclick="pickFloat('${c}')">${c} <span class="add">+$${FLOAT_UPSELL.price.toFixed(2)}</span></button>`).join("")}
+        ${floatCaps(sel._float).map(c=>`<button class="opt ${sel._float===c?'sel':''}" aria-pressed="${sel._float===c}" onclick="pickFloat('${c}')">${c} <span class="add">+$${FLOAT_UPSELL.price.toFixed(2)}</span></button>`).join("")}
         <button class="opt" aria-pressed="false" onclick="pickFloat('')">No soft serve</button>
       </div>
     </div>` : "";
@@ -3111,7 +3125,7 @@ function renderSheet(){
     : `<button class="btn-primary" onclick="addToCart()">Add to order &middot; $${(linePrice()*qty).toFixed(2)}</button>`;
   $("#sheet").innerHTML = `
     <div class="sheet-hd">
-      <div class="art"${item.img?` style="background-image:url('${item.img}')"`:''}>${item.img?'':`<span class="cicon shdicon">${drinkIcon(item,catKey)}</span>`}</div>
+      <div class="art"${drinkPic(item.id)?` style="background-image:url('${drinkPic(item.id)}')"`:''}>${drinkPic(item.id)?'':`<span class="cicon shdicon">${drinkIcon(item,catKey)}</span>`}</div>
       <div><h3>${escK(item.name)}</h3><p>${escK(item.desc)}</p></div>
       <button class="close" aria-label="Close" onclick="closeSheet()">✕</button>
     </div>
@@ -3210,11 +3224,11 @@ function buildUpsellOffers(line) {
   const offers = [];
 
   // Offer 1: make it a float. Hidden only when it already IS one.
-  if (!isFloatLine(line) && opt("size") && sel.temp !== "Hot") {
+  if (!isFloatLine(line) && opt("size") && sel.temp !== "Hot" && floatCaps().length) {
     offers.push({
       id: "float", name: "Make it a Float", desc: "Soft serve on top",
       price: FLOAT_UPSELL.price, icon: "float",
-      chips: FLOAT_UPSELL.caps.map(c => ({ arg: c, label: c, on: sel._float === c })),
+      chips: floatCaps().map(c => ({ arg: c, label: c, on: sel._float === c })),
     });
   }
   // Offer 2: whipped cream, at its menu price. Always offered where the menu has "Top It Off".
@@ -3402,7 +3416,7 @@ function openCart(){
   const {sub,tax,total}=cartTotals();
   const lines = cart.map((c,i)=>`
     <div class="cart-line">
-      <div class="art"${c.img?` style="background-image:url('${c.img}')"`:''}>${c.img?'':`<span class="cicon shdicon">${drinkIcon((MENU[c.catKey]&&MENU[c.catKey].items.find(x=>x.id===c.itemId))||{id:c.itemId||'x',name:c.name,desc:''}, c.catKey)}</span>`}</div>
+      <div class="art"${drinkPic(c.itemId)?` style="background-image:url('${drinkPic(c.itemId)}')"`:''}>${drinkPic(c.itemId)?'':`<span class="cicon shdicon">${drinkIcon((MENU[c.catKey]&&MENU[c.catKey].items.find(x=>x.id===c.itemId))||{id:c.itemId||'x',name:c.name,desc:''}, c.catKey)}</span>`}</div>
       <div class="info">
         <b>${escK(c.name)}</b>
         ${c.nick?`<div class="nick">a.k.a. ${escK(c.nick)}</div>`:''}
@@ -3776,6 +3790,7 @@ async function placeOrder(){
   orderInFlight = true;
   const btn = document.querySelector('.sheet-ft .btn-primary');
   if(btn){ btn.textContent = "Sending…"; btn.classList.add('disabled'); }
+  if(await stopIfSoldOut()){ orderInFlight = false; return; }
   try{
     // Server-priced path when the server has a verified quote for exactly this cart (ADR section 4); otherwise the legacy cart path as before
     const q = await ensureQuote();
@@ -4128,6 +4143,7 @@ async function startQr(){
   orderInFlight = true;                                   // also blocks a double tap on "Pay at the window"
   const qb = $("#qrBtn");
   if(qb){ qb.classList.add("disabled"); const t = qb.querySelector(".pf-t"); if(t) t.textContent = "Making your code…"; }
+  if(await stopIfSoldOut()){ orderInFlight = false; return; }
   let st = 0, d = null;
   try{
     const r = await qrFetch(QR_API, { method:"POST", headers:{"Content-Type":"application/json"},
@@ -4151,6 +4167,8 @@ async function startQr(){
   $("#qrBox").innerHTML = qrSvg(d.payUrl);
   $("#qrBox").setAttribute("data-url", d.payUrl);
   $("#qrTotal").textContent = "$" + (d.total/100).toFixed(2);
+  $("#qrTax").textContent = d.tax > 0 ? "Includes $" + (d.tax/100).toFixed(2) + " sales tax" : "";
+  $("#qrKeepBtn").hidden = true;
   el.classList.add("show");
   qrTick(); _qr.tick = setInterval(qrTick, 1000);
   _qr.poll = setTimeout(qrPoll, QR_POLL_MS);
@@ -4164,8 +4182,10 @@ function qrTick(){
   if(left > 0){
     const m = Math.floor(left/60000), s = Math.floor(left/1000) % 60;
     $("#qrTimer").textContent = "Code good for " + m + ":" + String(s).padStart(2,"0");
+  } else if(el.getAttribute("data-state") === "opened"){
+    $("#qrTimer").textContent = "";                       // they are being asked about the payment page: leave the question up
   } else if(el.getAttribute("data-state") === "pending"){
-    el.setAttribute("data-state","checking");             // code is dead: hide it, keep looking for a payment
+    el.setAttribute("data-state","checking"); $("#qrKeepBtn").hidden = true; $("#qrCancelBtn").textContent = "Cancel";             // code is dead: hide it, keep looking for a payment
     $("#qrHl").textContent = "Checking for your payment…";
     $("#qrSub").textContent = "If you just paid on your phone, hang tight a few seconds.";
   }
@@ -4176,24 +4196,48 @@ async function qrPoll(){
   try{ const r = await qrFetch(QR_API + "/" + encodeURIComponent(me.ref), {}, 8000); if(r.ok) d = await r.json(); }catch(e){}
   if(_qr !== me) return;                                  // cancelled / finished meanwhile
   if(d && (d.status === "paid" || d.status === "ready") && d.ticket){ qrPaid(d.ticket); return; }
-  if(d && d.status === "expired"){ qrBackToCart("That code timed out. Nothing was charged."); return; }
+  if(d && d.status === "expired"){ qrBackToCart(d.opened ? "That code timed out. If you paid on your phone, show it at the window." : "That code timed out. Nothing was charged."); return; }
   me.poll = setTimeout(qrPoll, QR_POLL_MS);
+}
+/* Clover's payment page can't be closed from here. If a phone already has it open, or the station can't tell us, ask first: "Nothing was
+   charged" is only said when no phone ever got to the payment page (station: POST /api/qr/<ref>/cancel). */
+const QR_CLOSE_IT = "Cancelled. If a payment page is open on your phone, close it and don't pay there.";
+function qrAskOpen(){
+  $("#qrpay").setAttribute("data-state","opened");
+  $("#qrHl").textContent = "Is the payment page open on your phone?";
+  $("#qrSub").textContent = "Close it before you cancel, so you don't pay twice. If you already paid, wait here a few seconds.";
+  $("#qrKeepBtn").hidden = false;
+  $("#qrCancelBtn").textContent = "I closed it, cancel";
+  armIdle();
+}
+function qrKeep(){
+  if(!_qr) return;
+  $("#qrpay").setAttribute("data-state","pending"); $("#qrKeepBtn").hidden = true;
+  $("#qrHl").textContent = "Finish paying on your phone";
+  $("#qrSub").textContent = "This screen changes by itself when your payment goes through.";
+  $("#qrCancelBtn").textContent = "Cancel"; armIdle();
 }
 async function qrCancel(){
   const me = _qr;
   if(!me){ qrStop(); return; }
   if($("#qrpay").getAttribute("data-state") === "giveup"){ qrStop(); resetAll(); return; }
-  $("#qrCancelBtn").textContent = "One sec…";
-  let d = null;                                           // last look, in case they paid a moment ago
-  try{ const r = await qrFetch(QR_API + "/" + encodeURIComponent(me.ref), {}, 4000); if(r.ok) d = await r.json(); }catch(e){}
+  if(me.cancelling) return;
+  const sure = $("#qrpay").getAttribute("data-state") === "opened";
+  me.cancelling = true; $("#qrCancelBtn").textContent = "One sec…";
+  let d = null;                                           // also a last look, in case they paid a moment ago
+  try{ const r = await qrFetch(QR_API + "/" + encodeURIComponent(me.ref) + "/cancel", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({force:sure})}, 8000); if(r.ok) d = await r.json(); }catch(e){}
+  if(!d) try{ const r = await qrFetch(QR_API + "/" + encodeURIComponent(me.ref), {}, 4000); if(r.ok) d = await r.json(); }catch(e){}
+  me.cancelling = false;
   if(_qr !== me) return;
   if(d && (d.status === "paid" || d.status === "ready") && d.ticket){ qrPaid(d.ticket); return; }
-  qrBackToCart("Cancelled. Nothing was charged.");
+  if(d && d.cancelled && !d.opened){ qrBackToCart("Cancelled. Nothing was charged."); return; }
+  if(sure){ qrBackToCart(d && d.cancelled ? QR_CLOSE_IT : "We couldn't check your payment. If you paid on your phone, show it at the window. Don't pay twice."); return; }
+  qrAskOpen();
 }
 function qrGiveUp(){
   if(!_qr) return;
   clearInterval(_qr.tick); clearTimeout(_qr.poll); _qr.tick = _qr.poll = null;
-  $("#qrpay").setAttribute("data-state","giveup");
+  $("#qrpay").setAttribute("data-state","giveup"); $("#qrKeepBtn").hidden = true;
   $("#qrHl").textContent = "We couldn't confirm a payment";
   $("#qrSub").textContent = "If you paid on your phone, show it at the window and we'll sort it out. Otherwise, start a new order.";
   $("#qrCancelBtn").textContent = "OK";
@@ -4329,6 +4373,21 @@ setInterval(()=>{ if(!qrBusy()) qrProbe(); }, 300000);
 
 /* ---- Remote control: sold-out drinks + specials set from the owner phone app.
         Server pulls kiosk-control.json from your repo; page applies it. ---- */
+/* First cart line with something sold out -> its name, or "". Asked right before an order is sent: it may have run out while they chose. */
+function cartSoldOut(){
+  for(const c of cart){
+    if(c.itemId && SOLD_OUT.has(c.itemId)) return c.name;
+    const sel = c.sel || {}, cat = MENU[c.catKey];
+    if(sel._float && SOLD_OPTS.has("cap:"+sel._float)) return sel._float + (/soft serve/i.test(sel._float) ? "" : " soft serve");
+    for(const o of (cat && cat.options) || []) for(const n of [].concat(sel[o.key] || [])) if(SOLD_OPTS.has(o.key+":"+n)) return modText(o,n);
+  }
+  return "";
+}
+async function stopIfSoldOut(){
+  await Promise.race([checkControl(), new Promise(r=>setTimeout(r, 1500))]);
+  const what = cartSoldOut(); if(!what) return false;
+  openCart(); showToast(what + " just sold out. Swap it or take it out, then order."); return true;
+}
 function applyControl(d){
   // --- drinks sold-out (unchanged logic) ---
   const list = (d && Array.isArray(d.soldOut)) ? d.soldOut : [];
@@ -4523,7 +4582,7 @@ async function checkControl(){
   try{ applyControl(await (await fetch('/control',{cache:'no-store'})).json()); }catch(e){}
 }
 checkControl();
-setInterval(checkControl, 90000);           // re-check sold-out every 90s
+setInterval(checkControl, 30000);           // re-check sold-out every 30s (a local call; the server asks the internet)
 // loadMenu(); // re-enable when the Clover catalog holds the real dirty-soda menu
 if(location.hash.includes("menu")){ start(); try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} } // deep-link straight to the menu (skips attract); the hash is dropped so a reload starts at attract
 </script>

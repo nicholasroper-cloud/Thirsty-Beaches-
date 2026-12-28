@@ -115,7 +115,7 @@
         '<div class="sheet-ft"><button class="linkbtn" onclick="openCart()">Back</button><button class="btn-primary disabled" id="placeBtn" aria-disabled="true">Too many items</button></div>';
     } else {
       foot = '<div class="sheet-ft payfork"><button class="linkbtn" onclick="openCart()">Back</button><div class="payfork-btns">' +
-        '<button class="btn-primary" id="placeBtn" onclick="startOnline()"><span class="pf-t">Pay $' + sub.toFixed(2) + '</span><span class="pf-s">Apple Pay &middot; Google Pay &middot; card</span></button>' +
+        '<button class="btn-primary" id="placeBtn" onclick="startOnline()"><span class="pf-t">Pay $' + sub.toFixed(2) + ' + tax</span><span class="pf-s">Apple Pay &middot; Google Pay &middot; card</span></button>' +
         '</div></div>';
     }
     $("#sheet").innerHTML =

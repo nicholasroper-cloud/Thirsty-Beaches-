@@ -55,6 +55,7 @@ h1{font-family:var(--display);font-weight:400;font-size:1.85rem;line-height:1.12
 .item b{display:block;font-size:1.08rem;line-height:1.25}.item small{display:block;color:var(--mute);font-size:.95rem;line-height:1.4;margin-top:3px}
 .item .aka{display:block;color:var(--sun);font-weight:700;font-size:1rem;line-height:1.3;margin-top:3px}
 .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:4px;padding-top:10px;border-top:1.5px dashed var(--line);font-family:var(--mono);color:var(--mute);font-size:1rem}
+.total.sm{border-top:0;padding-top:4px}
 .total b{font-family:var(--display);font-weight:400;color:var(--sun);font-size:1.5rem}
 .pay,.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:16px;border-radius:18px;border:0;text-decoration:none;cursor:pointer;
  color:var(--void);font-family:var(--display);font-weight:400;font-size:1.3rem;letter-spacing:.02em;background:var(--grad);box-shadow:0 12px 36px -12px rgba(255,60,172,.75);margin:14px 0 8px}
@@ -143,7 +144,7 @@ function itemsHtml(){
     return '<div class="item"><span class="q">' + esc(it.qty) + '&times;</span><div><b>' + esc(it.name) + '</b>' +
     (aka ? '<span class="aka">aka \u201c' + esc(aka) + '\u201d</span>' : '') +
     (mods.length ? '<small>' + esc(mods.join(" · ")) + '</small>' : '') + '</div></div>'; }).join("");
-  return '<div class="card">' + rows + '<div class="total"><span>Total</span><b>' + money(S.total) + '</b></div></div>' + pickupHtml();
+  return '<div class="card">' + rows + (S.tax ? '<div class="total sm"><span>Subtotal</span><span>' + money(S.subtotal) + '</span></div><div class="total sm"><span>Sales tax</span><span>' + money(S.tax) + '</span></div>' : '') + '<div class="total"><span>Total</span><b>' + money(S.total) + '</b></div></div>' + pickupHtml();
 }
 /* Review ask: once per order. Tapping it hides it for this order, and for 120 days on this phone. */
 function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
@@ -212,7 +213,7 @@ function render(){
   shownStatus = key;
   clearInterval(funnyTimer); funnyTimer = null;
   const v = $("#view"); const app = $("#app");
-  app.className = "app" + (st === "ready" ? " ready" : st === "expired" || st === "missing" ? " muted" : st === "pending" && back === "failed" ? " bad" : "");
+  app.className = "app" + (st === "ready" ? " ready" : st === "expired" || st === "cancelled" || st === "missing" ? " muted" : st === "pending" && back === "failed" ? " bad" : "");
   if(st === "missing"){
     document.title = "Order not found · Thirsty Beaches";
     v.innerHTML = '<h1>Hmm, no order here</h1><p class="sub">This link doesn\\u2019t match an order. Scan the code on the kiosk again, or start a new one.</p>' + againHtml;
@@ -248,9 +249,12 @@ function render(){
     reviewSlot(false); extrasSlot(); loadPunch();
     $("#funny").textContent = pick(READY_LINES, "r");
     if(!buzzed){ buzzed = true; try{ navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 600]); }catch(e){} }
+  } else if(st === "cancelled"){
+    document.title = "Order cancelled · Thirsty Beaches";
+    v.innerHTML = '<h1>This order was cancelled</h1><p class="sub">Please don\\u2019t pay for it. If a payment page is still open on this phone, close it.</p>' + againHtml;
   } else if(st === "expired"){
     document.title = "Checkout expired · Thirsty Beaches";
-    v.innerHTML = '<h1>This checkout expired</h1><p class="sub">Nothing was charged. Start a new order and it\\u2019s yours in a few taps.</p>' + againHtml;
+    v.innerHTML = '<h1>This checkout expired</h1><p class="sub">' + (S.opened ? 'If you already paid, show this at the window. Otherwise, start' : 'Nothing was charged. Start') + ' a new order and it\\u2019s yours in a few taps.</p>' + againHtml;
   }
 }
 function tickLeft(){

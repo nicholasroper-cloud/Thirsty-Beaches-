@@ -1,29 +1,29 @@
 {
-  "version": 52,
+  "version": 53,
   "files": [
     {
       "path": "drink-kiosk.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk.html?v=e54aa541d742",
-      "sha256": "e54aa541d742a42a92dcdd4581dd59b9d76d9db6076e1f232fe670784c24c2cf",
-      "size": 330264
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk.html?v=3d7095439433",
+      "sha256": "3d7095439433fbc386b3a8cd104d3a6558a1b7cb0d7791f07685f5c8aae3997a",
+      "size": 336666
     },
     {
       "path": "drink-kiosk-light.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk-light.html?v=e54aa541d742",
-      "sha256": "e54aa541d742a42a92dcdd4581dd59b9d76d9db6076e1f232fe670784c24c2cf",
-      "size": 330264
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/drink-kiosk-light.html?v=3d7095439433",
+      "sha256": "3d7095439433fbc386b3a8cd104d3a6558a1b7cb0d7791f07685f5c8aae3997a",
+      "size": 336666
     },
     {
       "path": "make-station.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/make-station.html?v=553305573602",
-      "sha256": "553305573602ec4ed1a1ec000f30b3724ab4954b98aede1dee9502ab8e2c2fae",
-      "size": 135913
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/make-station.html?v=7c3b38b4ad21",
+      "sha256": "7c3b38b4ad21b6f9ba4ad18462865fdd05a2532c23ba30ff542febc45219bfe7",
+      "size": 136672
     },
     {
       "path": "pickup-board.html",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/pickup-board.html?v=f4e8488578c4",
-      "sha256": "f4e8488578c466dfe4685ad47b4607bbf18b42522de9d1730b9330712626ee88",
-      "size": 24473
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/pickup-board.html?v=1a5627ff62f3",
+      "sha256": "1a5627ff62f3fe844ffc50eb17f93c9ed88432ca753d47205d4989b63f30756c",
+      "size": 24478
     },
     {
       "path": "recipes.json",
@@ -57,15 +57,15 @@
     },
     {
       "path": "kiosk-server.js",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-server.js?v=92fd265cb8f6",
-      "sha256": "92fd265cb8f6ecdd41760e1d37273eab58ffe934df5f2d42a45721737696bd17",
-      "size": 92071
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-server.js?v=51b78931c213",
+      "sha256": "51b78931c213ffe1deaab4d4172726c44f3bab4db2ff12e1b40ebb7302bb245b",
+      "size": 93419
     },
     {
       "path": "kiosk-lib.js",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-lib.js?v=8e9059158add",
-      "sha256": "8e9059158addad5dd1ade5709a4f550c8fe770d963da80ffedb912f03d93f981",
-      "size": 22117
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk-lib.js?v=0cd12b2ffc2a",
+      "sha256": "0cd12b2ffc2a320ea02a6f01e40974314f7c337d210b5a009d839e3f437645f0",
+      "size": 22418
     },
     {
       "path": "kiosk-supervisor.js",
@@ -171,21 +171,21 @@
     },
     {
       "path": "assets/cup-80s-shell.webp",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-shell.webp?v=caaff93d0091",
-      "sha256": "caaff93d00918d56093cccab1b707931a314d23a9ed02ce8ef79ca5bfb572a9e",
-      "size": 120122
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-shell.webp?v=3018f8791d0a",
+      "sha256": "3018f8791d0a09089b91773324dcb3b8f2ca8776c447f3bed1ff1ef776e59d42",
+      "size": 49234
     },
     {
       "path": "assets/cup-80s-cream.png",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-cream.png?v=dd78d30a029e",
-      "sha256": "dd78d30a029ee907d4f2da010fb5461cf251677c1028a4efe69024df64be7a25",
-      "size": 17789
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-cream.png?v=360e09054822",
+      "sha256": "360e0905482283be3ccb96e52d8b707d5d74f0f33b135386dc443527f2bf6e86",
+      "size": 12639
     },
     {
       "path": "assets/cup-80s-liquid.png",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-liquid.png?v=5a43f947e458",
-      "sha256": "5a43f947e458b8b0ab2ea078b9296fd2af83811108cfaf2aaee84af96eeda173",
-      "size": 74318
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/cup-80s-liquid.png?v=9e0fa96bd104",
+      "sha256": "9e0fa96bd10488f81d96bf179be02edb7363fe1e91ce3f3b22c24387a34b4d36",
+      "size": 54707
     },
     {
       "path": "assets/logo-480.webp",
@@ -507,9 +507,9 @@
     },
     {
       "path": "kiosk/games/assets/tile-boardwalk-dash.webp",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk/games/assets/tile-boardwalk-dash.webp?v=1483ff18e72b",
-      "sha256": "1483ff18e72bc356e7535633ceb20881a31e968071db2fc09e5c34ca34c2d1f6",
-      "size": 55390
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk/games/assets/tile-boardwalk-dash.webp?v=d1332b7d04c4",
+      "sha256": "d1332b7d04c474c870179ea4bfbb50fbc8742cba2611a3e63afb69d374135828",
+      "size": 57786
     },
     {
       "path": "kiosk/games/assets/tile-cup-catch.webp",
@@ -555,9 +555,9 @@
     },
     {
       "path": "kiosk/games/boardwalk-dash/assets/trailer.png",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk/games/boardwalk-dash/assets/trailer.png?v=5e1df4d22b92",
-      "sha256": "5e1df4d22b92ceea7e5aaccf1fa7a7754e7a7e581570b1b81b6637be848c7228",
-      "size": 66485
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/kiosk/games/boardwalk-dash/assets/trailer.png?v=a4d7f2c104a8",
+      "sha256": "a4d7f2c104a8b62c22e3d06efa21820e071512afc61a18c3a80c812cc7627ac5",
+      "size": 69779
     },
     {
       "path": "kiosk/games/cup-catch/assets/bg-miami-counter.webp",
@@ -680,9 +680,717 @@
       "size": 8456
     },
     {
+      "path": "assets/logo-720.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/logo-720.webp?v=dd742df88fc0",
+      "sha256": "dd742df88fc00fcc3a1d4ac11c277d11d1a58ca10ad85435b61d779034011b10",
+      "size": 94040
+    },
+    {
+      "path": "assets/drinks/adios.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/adios.webp?v=a423913c09aa",
+      "sha256": "a423913c09aa3d0fbb49c5e13d90afa865204f6450cb2c4d8619a3520d224467",
+      "size": 12906
+    },
+    {
+      "path": "assets/drinks/apple-of-my-thighs.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/apple-of-my-thighs.webp?v=fdf3f21d0851",
+      "sha256": "fdf3f21d08518e4c9b33d5b619721b075510b800f8a4525208f9ae3bd7483112",
+      "size": 10818
+    },
+    {
+      "path": "assets/drinks/basic-beach.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/basic-beach.webp?v=e0208c4fb64d",
+      "sha256": "e0208c4fb64d9ea0f2bafe6e6c725b47d20d5673681e2d721329e64a83a64fa1",
+      "size": 8908
+    },
+    {
+      "path": "assets/drinks/beach-ball.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-ball.webp?v=fd5d92af01d3",
+      "sha256": "fd5d92af01d3ab2764a2474a83d9725318eb6667975a6da8fca83b450cb89ddc",
+      "size": 11004
+    },
+    {
+      "path": "assets/drinks/beach-bothered.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-bothered.webp?v=ac127b898c26",
+      "sha256": "ac127b898c264473748bf1f8ce8aba50197656ea5c38c661816dc7b6fa9d4d31",
+      "size": 13000
+    },
+    {
+      "path": "assets/drinks/beach-buzz.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-buzz.webp?v=101b6a751450",
+      "sha256": "101b6a7514500885bbf003eeb924040daaa2b09b7b1535a71a2352987f46ef8e",
+      "size": 15606
+    },
+    {
+      "path": "assets/drinks/beach-drip.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-drip.webp?v=c3d32f27aad1",
+      "sha256": "c3d32f27aad1de9acae5090277674ff4df7342cfd6d1a764568154d057164915",
+      "size": 10488
+    },
+    {
+      "path": "assets/drinks/beach-smores.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-smores.webp?v=b1874155342b",
+      "sha256": "b1874155342b2bb28ef7bf46d0b58e84b31fdb9fdfe0d6fab40ad8f01516bcad",
+      "size": 11012
+    },
+    {
+      "path": "assets/drinks/beach-sting.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beach-sting.webp?v=e9c4a1832c67",
+      "sha256": "e9c4a1832c673ae81f58fcbce49c8375cd85286197a13f66e85b9087395dc6a6",
+      "size": 7810
+    },
+    {
+      "path": "assets/drinks/beached-whale.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/beached-whale.webp?v=82b496d40aa8",
+      "sha256": "82b496d40aa871582d1e077dbe02bca7fb65dad7d21a0c1a5ce1ccc02efa8393",
+      "size": 13426
+    },
+    {
+      "path": "assets/drinks/berry-breezy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/berry-breezy.webp?v=1eb6ba1fa10a",
+      "sha256": "1eb6ba1fa10a13d6e209f5abea660cb132be7033c252fff55afba1fac3c98b1e",
+      "size": 9544
+    },
+    {
+      "path": "assets/drinks/boo-tea-call.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/boo-tea-call.webp?v=b3670c5e1448",
+      "sha256": "b3670c5e144868e7caa52000bdb9b434a739b4c9dcf938d423f9d98b76eabc28",
+      "size": 10690
+    },
+    {
+      "path": "assets/drinks/but-first.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/but-first.webp?v=3f137d562156",
+      "sha256": "3f137d5621560c4958c187909486a54ae886de185949d7690dc96e91881170ae",
+      "size": 10794
+    },
+    {
+      "path": "assets/drinks/butter-me-up.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/butter-me-up.webp?v=f32daa10f7d9",
+      "sha256": "f32daa10f7d968cd2e6e71e4364db729a1eaa4e7dbac887ee1009eb459eb226c",
+      "size": 14406
+    },
+    {
+      "path": "assets/drinks/byo-float.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/byo-float.webp?v=62b9d735221f",
+      "sha256": "62b9d735221f967ada398764dc4d11ede35ef86fc1caebcc323c38c0bd5ab9ed",
+      "size": 11334
+    },
+    {
+      "path": "assets/drinks/cake-walk.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cake-walk.webp?v=c4820ec13511",
+      "sha256": "c4820ec13511a283e611bcbb2224c11ff579c3c0bebe20c30d628f1d706a658b",
+      "size": 14778
+    },
+    {
+      "path": "assets/drinks/cannonball.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cannonball.webp?v=c738c4d1e21e",
+      "sha256": "c738c4d1e21eadfcee26454fd399cb67d72121de12eef36452d845e3045a3237",
+      "size": 10770
+    },
+    {
+      "path": "assets/drinks/cappa.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cappa.webp?v=99f9f1fe669c",
+      "sha256": "99f9f1fe669c9c3f6bf96750d546fcd4ce256d9c6be6aff6d246dac05eec3347",
+      "size": 11600
+    },
+    {
+      "path": "assets/drinks/castaway.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/castaway.webp?v=2838c919676c",
+      "sha256": "2838c919676cce82ca15a7ed7c9a85aef01b78f812acf0b32e9938a9e1978078",
+      "size": 13552
+    },
+    {
+      "path": "assets/drinks/cherry-on-top.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cherry-on-top.webp?v=955c0d54644a",
+      "sha256": "955c0d54644a3221735b380bdaaf53fda890874a5d276b98a6298297cce10538",
+      "size": 16480
+    },
+    {
+      "path": "assets/drinks/cider-beaches.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cider-beaches.webp?v=13bdd0865857",
+      "sha256": "13bdd0865857d5160a7630433c5ee8c593a480f07b738b553588e40e32cb223d",
+      "size": 12032
+    },
+    {
+      "path": "assets/drinks/cloud-nine.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cloud-nine.webp?v=3dde73fe0804",
+      "sha256": "3dde73fe0804033655f159c71231805bdd9a68d63f764142817c5863afe6150c",
+      "size": 10614
+    },
+    {
+      "path": "assets/drinks/cloud-surfer.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cloud-surfer.webp?v=10c78ec3db93",
+      "sha256": "10c78ec3db9312df5e79e23ec97e0b00f2da7822b2e8b6a5a989f496b51596f4",
+      "size": 10540
+    },
+    {
+      "path": "assets/drinks/coco-mocha.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/coco-mocha.webp?v=866d23c5dc8d",
+      "sha256": "866d23c5dc8dbaadd6d776b796d6980873a05ce1bfd966808e5019a8a8fe589a",
+      "size": 14268
+    },
+    {
+      "path": "assets/drinks/cold-front.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cold-front.webp?v=2079dd5a396c",
+      "sha256": "2079dd5a396c86ff1d457eff2442906c29a3e3e67bfeb925a53f5c8b6523a91f",
+      "size": 16568
+    },
+    {
+      "path": "assets/drinks/cotton-candy-cloud.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cotton-candy-cloud.webp?v=027df5b51470",
+      "sha256": "027df5b5147034a3e1b28b75b04776229acc88fb35f2eba3e9bd26d6f792ba8d",
+      "size": 8668
+    },
+    {
+      "path": "assets/drinks/cran-do-attitude.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/cran-do-attitude.webp?v=0fd224949b1e",
+      "sha256": "0fd224949b1e6c787c9c5da9505cbfd7a9915f301cac2ccd9f182cee52c8ad56",
+      "size": 15334
+    },
+    {
+      "path": "assets/drinks/crush-on-you.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/crush-on-you.webp?v=c69928fcc4e2",
+      "sha256": "c69928fcc4e281288ea4afa6e7ebe04287477f01483da681c395c0de15b2e81c",
+      "size": 12196
+    },
+    {
+      "path": "assets/drinks/dew-or-die.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/dew-or-die.webp?v=da31bbf77cd4",
+      "sha256": "da31bbf77cd47c4048610e6d27ea33de8581c751fe7aa4f84bcd9b5b9981dc4a",
+      "size": 12608
+    },
+    {
+      "path": "assets/drinks/dirty-secret.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/dirty-secret.webp?v=4b3bb920b5ef",
+      "sha256": "4b3bb920b5ef6f9aa31696aef231a3da3fd55c8950ba18218a7b5969a7d8695e",
+      "size": 15680
+    },
+    {
+      "path": "assets/drinks/dolce.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/dolce.webp?v=76bb9026b280",
+      "sha256": "76bb9026b280a117d2f664106b6f75bba44094bc77c450e192230281b1509f30",
+      "size": 8792
+    },
+    {
+      "path": "assets/drinks/easy-squeezy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/easy-squeezy.webp?v=8211dee0270f",
+      "sha256": "8211dee0270f4cbf025d859b4b13611f674e590b42ff85438f6536070ade4416",
+      "size": 10072
+    },
+    {
+      "path": "assets/drinks/espresso-yourself.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/espresso-yourself.webp?v=8251d52f89ab",
+      "sha256": "8251d52f89aba3b751868c2da31ba0056f1c09dfcfd443269b7f57a1311b10ad",
+      "size": 5986
+    },
+    {
+      "path": "assets/drinks/fall-back-relax.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fall-back-relax.webp?v=f219556f1c7f",
+      "sha256": "f219556f1c7f7d2eea6c3324a6178416018e5be52521ad0095694a8860031696",
+      "size": 13126
+    },
+    {
+      "path": "assets/drinks/fd-candy-lg.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fd-candy-lg.webp?v=fbd009ceda37",
+      "sha256": "fbd009ceda37ded109e76602989618f02cc6f1d68cc978d4876c36eb011ff437",
+      "size": 22812
+    },
+    {
+      "path": "assets/drinks/fd-candy-md.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fd-candy-md.webp?v=655aa4b0343d",
+      "sha256": "655aa4b0343d3d157faed677a4bac2ca7b69e73b102977baef7083706652181b",
+      "size": 18996
+    },
+    {
+      "path": "assets/drinks/fd-candy-sm.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fd-candy-sm.webp?v=80169a7deba6",
+      "sha256": "80169a7deba6c9eac2f9b87e0403d08caabf17f48c6c787277e83caa1d3b4f6a",
+      "size": 14448
+    },
+    {
+      "path": "assets/drinks/feelin-blue.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/feelin-blue.webp?v=1e7845df0929",
+      "sha256": "1e7845df0929fefd847c98d375e194133749adf854d75096903bccecab369ff9",
+      "size": 10198
+    },
+    {
+      "path": "assets/drinks/fizzy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fizzy.webp?v=6aa95d7e4500",
+      "sha256": "6aa95d7e45007373fb51bbc17c29f5fa09767df5faa0bb0a8446c96b5d27b82f",
+      "size": 13420
+    },
+    {
+      "path": "assets/drinks/flamingle.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/flamingle.webp?v=366fddb8a20f",
+      "sha256": "366fddb8a20f6bfcdd4065728020ace95dd0b203900caed6cb4f5adf5302ecff",
+      "size": 9622
+    },
+    {
+      "path": "assets/drinks/fling-on-the-beach.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fling-on-the-beach.webp?v=38480fd21b30",
+      "sha256": "38480fd21b30fafc6f5bc33787219b98f35a8cd17b6b08b253abf04e57ea875e",
+      "size": 15122
+    },
+    {
+      "path": "assets/drinks/float-on.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/float-on.webp?v=ad5743beb98d",
+      "sha256": "ad5743beb98d972d7c8d315bd5824e273c5dce37728e162650d2a5139bb1cf9b",
+      "size": 10916
+    },
+    {
+      "path": "assets/drinks/frosty-the-snowcone.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/frosty-the-snowcone.webp?v=ae784e06e3d8",
+      "sha256": "ae784e06e3d876d08fb0cdde8be2924f2b7e3f053a96f3b66e061c4cabf5bf22",
+      "size": 12422
+    },
+    {
+      "path": "assets/drinks/fruit-loop-lagoon.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/fruit-loop-lagoon.webp?v=c57ec33e130b",
+      "sha256": "c57ec33e130b6e44c46fa8d8b39cd645eb158b05a9ba9313cb8704ead859e7fb",
+      "size": 10058
+    },
+    {
+      "path": "assets/drinks/ghosted.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/ghosted.webp?v=dea855ee7f72",
+      "sha256": "dea855ee7f725dd247594b5b82faaf24cc47836c97170759f807e873c7160f71",
+      "size": 8364
+    },
+    {
+      "path": "assets/drinks/golden-hour.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/golden-hour.webp?v=423b57540e6a",
+      "sha256": "423b57540e6ae8202b10ce7e7a7c36849814ad05f84caa88939e3e8e212b69ba",
+      "size": 11724
+    },
+    {
+      "path": "assets/drinks/gourd-vibes-only.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/gourd-vibes-only.webp?v=7aa9931ec8dd",
+      "sha256": "7aa9931ec8dded9369607de9609cd502144f530ca2894a1ed295dc653fb1454f",
+      "size": 17080
+    },
+    {
+      "path": "assets/drinks/guava-lava.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/guava-lava.webp?v=6db0abc57413",
+      "sha256": "6db0abc574134b2ae04853d5c165991ff8b2541f129687399cb291b313eafb1a",
+      "size": 10162
+    },
+    {
+      "path": "assets/drinks/harvest-moon.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/harvest-moon.webp?v=24506ef19dd5",
+      "sha256": "24506ef19dd562dcf24ae91c5da82bf6d5481e21fe7e2a77761ea6da4114dfe3",
+      "size": 10460
+    },
+    {
+      "path": "assets/drinks/hayride-hottie.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/hayride-hottie.webp?v=72adb1ce1368",
+      "sha256": "72adb1ce1368083acb0b6b50ede242c86647e34220a86b563f00ed59d017e6ba",
+      "size": 14004
+    },
+    {
+      "path": "assets/drinks/hot-mess.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/hot-mess.webp?v=c1946d2554fe",
+      "sha256": "c1946d2554fec27883025e45e816b8fdfa3f12663307296eb1897170252df471",
+      "size": 11862
+    },
+    {
+      "path": "assets/drinks/hula-hottie.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/hula-hottie.webp?v=78bb6f8e91ef",
+      "sha256": "78bb6f8e91ef3f1642609b7621e3319584848ed16a98d9e658d01bc88b8eb570",
+      "size": 9574
+    },
+    {
+      "path": "assets/drinks/jingle-juice.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/jingle-juice.webp?v=94dfda237523",
+      "sha256": "94dfda2375233efd9956dbc4111e5fe897cabbcf8d3dfe2ae179737b605f7455",
+      "size": 16300
+    },
+    {
+      "path": "assets/drinks/just-beachy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/just-beachy.webp?v=95d1d5a5daf0",
+      "sha256": "95d1d5a5daf057d039833f08d70a81eac67cd119ecfce9a7252678b369848cb8",
+      "size": 14552
+    },
+    {
+      "path": "assets/drinks/lazy-river.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/lazy-river.webp?v=a93a1a33570c",
+      "sha256": "a93a1a33570c5fd30889867a881cd492b45c35583be65aafb018ee61b36565a1",
+      "size": 16126
+    },
+    {
+      "path": "assets/drinks/lemon-drop-kick.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/lemon-drop-kick.webp?v=a18697d7e917",
+      "sha256": "a18697d7e917ce6e223ea84b0da55fbab21d24e2b900d19d2f11a4bab17758a8",
+      "size": 8660
+    },
+    {
+      "path": "assets/drinks/life-beaches.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/life-beaches.webp?v=5115ffc3a9d2",
+      "sha256": "5115ffc3a9d2641d8f061025447e8ec8200169f391e62f45118b0f4ab1235823",
+      "size": 9754
+    },
+    {
+      "path": "assets/drinks/lil-root-beer-float.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/lil-root-beer-float.webp?v=4739e4d76913",
+      "sha256": "4739e4d76913606b2e73fd068d78b3c8e1ec24d0e4888a2423b53f129e2a1133",
+      "size": 13740
+    },
+    {
+      "path": "assets/drinks/lil-squirt.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/lil-squirt.webp?v=8f128a1fdbf5",
+      "sha256": "8f128a1fdbf51ea80f7e701643bf635fed2f11f4ddcc8233f34054d08cd7ca3c",
+      "size": 10402
+    },
+    {
+      "path": "assets/drinks/loose-lips.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/loose-lips.webp?v=c1e7a74e9d7e",
+      "sha256": "c1e7a74e9d7e15a27c5bd784abf0fdfb3ceb773b2951d1f6d4c8f67247b51f29",
+      "size": 17480
+    },
+    {
+      "path": "assets/drinks/love-potion-no-9.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/love-potion-no-9.webp?v=861ed7e92a58",
+      "sha256": "861ed7e92a58904257daa7495024422017196b6fa99cdc1b7f47df3b16b9d9f4",
+      "size": 15200
+    },
+    {
+      "path": "assets/drinks/low-tide.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/low-tide.webp?v=e2e0652ed2b8",
+      "sha256": "e2e0652ed2b872a3e91fd4118d4cf51f34ea17f8fd54e6825b28207359e78474",
+      "size": 10680
+    },
+    {
+      "path": "assets/drinks/main-squeeze.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/main-squeeze.webp?v=9f5d389df1df",
+      "sha256": "9f5d389df1df616b657e44b78f4fd6521b5337e76e2e7fb04334a8e421ef3799",
+      "size": 8812
+    },
+    {
+      "path": "assets/drinks/mango-tango.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/mango-tango.webp?v=f58d7bde8c6a",
+      "sha256": "f58d7bde8c6a2050b3f6c6944d19941b047c98b3fd568ab52b306047ed5793a8",
+      "size": 9874
+    },
+    {
+      "path": "assets/drinks/mermaid-splash.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/mermaid-splash.webp?v=e0e370452546",
+      "sha256": "e0e37045254651b2a443b5105ab7202043ec254b840decfec70259916a1516da",
+      "size": 9626
+    },
+    {
+      "path": "assets/drinks/midnight-tide.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/midnight-tide.webp?v=9d3b7e008a25",
+      "sha256": "9d3b7e008a25f7424c13aadcb16bc0b227304b501c0dca71288cbd909de3f836",
+      "size": 16756
+    },
+    {
+      "path": "assets/drinks/naughty-nice.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/naughty-nice.webp?v=bc6abefa7204",
+      "sha256": "bc6abefa72045273959e85843803b42d3887174ebf8264070c908886350a5bd5",
+      "size": 16442
+    },
+    {
+      "path": "assets/drinks/nice-coconuts.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/nice-coconuts.webp?v=d794ce98265f",
+      "sha256": "d794ce98265f006cdf7ddf2c9aaf4eccc5a47a5650e655b6cebb15fabd2e280e",
+      "size": 12338
+    },
+    {
+      "path": "assets/drinks/no-regrets.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/no-regrets.webp?v=aac853d77877",
+      "sha256": "aac853d7787749b7d27adfbca52b6bc7059d0100169efc43cbb7f8695b96ae74",
+      "size": 16608
+    },
+    {
+      "path": "assets/drinks/one-in-a-melon.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/one-in-a-melon.webp?v=b91869e943b0",
+      "sha256": "b91869e943b0c9b7ed946a75d2c01c31c1925d001f9bf28cec4503423684d790",
+      "size": 11224
+    },
+    {
+      "path": "assets/drinks/passion-pit.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/passion-pit.webp?v=097f9e8ef2d3",
+      "sha256": "097f9e8ef2d32ce3064f3f6e3b17c9d518f773d1a435f515fc42f8b3aff24334",
+      "size": 11298
+    },
+    {
+      "path": "assets/drinks/peach-out.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/peach-out.webp?v=389412553a08",
+      "sha256": "389412553a08f36a8a18d73e074a580a7fb93d6c326679fd6299b8b52c560e8a",
+      "size": 8848
+    },
+    {
+      "path": "assets/drinks/peach-please.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/peach-please.webp?v=3b395aa1fc60",
+      "sha256": "3b395aa1fc606a6e5346dea57ecf8b3b736b0a57db053ca12913434ea0d1d800",
+      "size": 10880
+    },
+    {
+      "path": "assets/drinks/pearl-diver.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pearl-diver.webp?v=eaba6b5989ef",
+      "sha256": "eaba6b5989ef3cc42d63b614ba98ec87bfeee865efb2760fc39af58dec743d93",
+      "size": 7284
+    },
+    {
+      "path": "assets/drinks/pina-collider.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pina-collider.webp?v=1334d5a04069",
+      "sha256": "1334d5a04069b663ea8546f6e79eeded5c2a502975162b3dd3ffd132bec80cb1",
+      "size": 8938
+    },
+    {
+      "path": "assets/drinks/pineapple-express.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pineapple-express.webp?v=48ce6b75eceb",
+      "sha256": "48ce6b75eceb27555580c4e09c03d3b886423427e97917f25d057e6b1b683bee",
+      "size": 9138
+    },
+    {
+      "path": "assets/drinks/pink-bikini.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pink-bikini.webp?v=db7c72433007",
+      "sha256": "db7c72433007aa079184ee7c73ba189694d04dde6571bb58f1cb31d0940f9a29",
+      "size": 11288
+    },
+    {
+      "path": "assets/drinks/pink-flamingo.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pink-flamingo.webp?v=4f3bb15c5a80",
+      "sha256": "4f3bb15c5a80168f2d7eaf0751e7cc8a8593a8a2698440c050e09c5ef1c610fa",
+      "size": 9462
+    },
+    {
+      "path": "assets/drinks/pour-decisions.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pour-decisions.webp?v=7c062e451f23",
+      "sha256": "7c062e451f237a41aea0866a7309802bc4a9022e6e27a7fe7bb8f9b9ff161155",
+      "size": 16738
+    },
+    {
+      "path": "assets/drinks/pucker.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pucker.webp?v=b6b280422213",
+      "sha256": "b6b2804222138b65da6e3644d3d184ea2289333ff7ee41d1ae9b4e88d841520d",
+      "size": 8420
+    },
+    {
+      "path": "assets/drinks/pumpkin-spice-everything-dirty.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/pumpkin-spice-everything-dirty.webp?v=664a4e09348e",
+      "sha256": "664a4e09348e3247bd3724103e696302ee187314e00eff3c328323ea11df7321",
+      "size": 14274
+    },
+    {
+      "path": "assets/drinks/rash-guard.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/rash-guard.webp?v=08409482ba80",
+      "sha256": "08409482ba8039633320408d9afd8c2860288f88aca98e9feadfc5c1cfa30b77",
+      "size": 9398
+    },
+    {
+      "path": "assets/drinks/razzle.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/razzle.webp?v=e061eff4c145",
+      "sha256": "e061eff4c14538f4d75897c7a845b7ed07cf18356de59753f2bc277358f4234f",
+      "size": 11350
+    },
+    {
+      "path": "assets/drinks/riptide-float.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/riptide-float.webp?v=f5c6d343e43e",
+      "sha256": "f5c6d343e43e9f65583e6467b5f655094a6a465a4e25b8fe8d26fd2edc1b52b3",
+      "size": 11852
+    },
+    {
+      "path": "assets/drinks/riptide.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/riptide.webp?v=5bcc219db431",
+      "sha256": "5bcc219db431ee2d58f4fff5eaf01d1fd7d7f713fde5b3ff5e1523ffcf359630",
+      "size": 12740
+    },
+    {
+      "path": "assets/drinks/salt-life.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/salt-life.webp?v=d388edcae410",
+      "sha256": "d388edcae410f8b6ed334fe1ffe0c914aba07e2938cd388af21b2060d916e6b8",
+      "size": 10634
+    },
+    {
+      "path": "assets/drinks/salted-caramel-cloud.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/salted-caramel-cloud.webp?v=5f61d86de76b",
+      "sha256": "5f61d86de76ba9dfa4ebdb2845c352674d2f865c9fea4018e93b33829a84d2e1",
+      "size": 13330
+    },
+    {
+      "path": "assets/drinks/sandcastle-shake.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sandcastle-shake.webp?v=84e4f67b4e03",
+      "sha256": "84e4f67b4e03270533fad6c57ac18f4390bc2fd22cc96e751f9acc7d505d695f",
+      "size": 8750
+    },
+    {
+      "path": "assets/drinks/shark-bait.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/shark-bait.webp?v=d7a7cb705e5c",
+      "sha256": "d7a7cb705e5c0de6df2c68febfd36bc3aac6c2accde8c9135f964369d32b04b5",
+      "size": 10404
+    },
+    {
+      "path": "assets/drinks/sharky.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sharky.webp?v=fdc2640c65ce",
+      "sha256": "fdc2640c65ce6562d2e39a3a097ce3a43888f500bbc7aca0d8a73d7c115803a9",
+      "size": 12562
+    },
+    {
+      "path": "assets/drinks/shore-temple.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/shore-temple.webp?v=73afb9ca4820",
+      "sha256": "73afb9ca482063afb7342cca5fd10907a37a4d0400faaa2d40ad777408df3074",
+      "size": 13106
+    },
+    {
+      "path": "assets/drinks/skinny.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/skinny.webp?v=e7c658a52067",
+      "sha256": "e7c658a52067de88f73a515e20a90ed0a233c550fcef6dead2d330d46ca7d9e0",
+      "size": 12908
+    },
+    {
+      "path": "assets/drinks/sleigh-all-day.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sleigh-all-day.webp?v=e44c0e125365",
+      "sha256": "e44c0e125365083f6143a19e237d426f0a8b8d9ac113bc6a0cc7dff99adb6da3",
+      "size": 17598
+    },
+    {
+      "path": "assets/drinks/spa-day.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/spa-day.webp?v=9e8198aa153a",
+      "sha256": "9e8198aa153a009d5ac66ed2a00b3993d2aee7dbde0176ca01b0afe1189d684d",
+      "size": 11966
+    },
+    {
+      "path": "assets/drinks/spice-spice-beachy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/spice-spice-beachy.webp?v=ed98bd1a6fd9",
+      "sha256": "ed98bd1a6fd9b3fe1f42e0c49de6cad8ea55c7c1220fd8f70e1b46853b417ba1",
+      "size": 12356
+    },
+    {
+      "path": "assets/drinks/spicy-senorita.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/spicy-senorita.webp?v=63ccda3ec576",
+      "sha256": "63ccda3ec5761ccb1e7027b482497a59e14d60579eae8f3d432068a017af2309",
+      "size": 13630
+    },
+    {
+      "path": "assets/drinks/sunburn.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sunburn.webp?v=d4eb142430c4",
+      "sha256": "d4eb142430c4bad66b5a06232a792b16bcac4fde6f422cb9fbf86b5bd6ce5aed",
+      "size": 15746
+    },
+    {
+      "path": "assets/drinks/sunset-rocks.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sunset-rocks.webp?v=09dbd716c0a1",
+      "sha256": "09dbd716c0a12fac55ecf24d0fe05091335ebf53c453d5c785071729571abafc",
+      "size": 13790
+    },
+    {
+      "path": "assets/drinks/sweater-weather.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sweater-weather.webp?v=76b162b587bc",
+      "sha256": "76b162b587bcab548f668e7048dc1175bf72445693d6ca8c53562925de4d46a2",
+      "size": 13942
+    },
+    {
+      "path": "assets/drinks/sweet-cheeks.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/sweet-cheeks.webp?v=b900a397f1fd",
+      "sha256": "b900a397f1fdd42f2712caf6e5a1d26eb4316a9ad0bca69255440e0c27faa6a7",
+      "size": 18870
+    },
+    {
+      "path": "assets/drinks/swirl-power.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/swirl-power.webp?v=9f4b9de9fff8",
+      "sha256": "9f4b9de9fff8e9a95e1a411280054315afa6232d39262eb21196f0448280665d",
+      "size": 8904
+    },
+    {
+      "path": "assets/drinks/swole-patrol.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/swole-patrol.webp?v=8d99fe009b31",
+      "sha256": "8d99fe009b3164036a1499e6638fec8ce3a5c74c028b21670ab3558efa0ed946",
+      "size": 12448
+    },
+    {
+      "path": "assets/drinks/tan-lines.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/tan-lines.webp?v=6d649ff523eb",
+      "sha256": "6d649ff523eb676e21fff08bf141249261be95ffe98f4daec0a2da01bcdb7acf",
+      "size": 9148
+    },
+    {
+      "path": "assets/drinks/the-blue-one.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/the-blue-one.webp?v=2484adeb3095",
+      "sha256": "2484adeb3095709d57901ade2abe91022b43ca5d7b8ea68da57d38ac474af9b1",
+      "size": 18968
+    },
+    {
+      "path": "assets/drinks/the-graveyard-shift.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/the-graveyard-shift.webp?v=082efc209857",
+      "sha256": "082efc209857ee2290eca3a013303bb33848b254b725ccffb8caac5672944852",
+      "size": 17976
+    },
+    {
+      "path": "assets/drinks/the-spaceman.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/the-spaceman.webp?v=83018c171b6b",
+      "sha256": "83018c171b6b7b2b8a04a3cb57177fc0a0866dc8bfdd4aa4a96d4fd93c423a8d",
+      "size": 14988
+    },
+    {
+      "path": "assets/drinks/the-undertow.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/the-undertow.webp?v=f01bd32c3a1b",
+      "sha256": "f01bd32c3a1bb8091d26e1799b101a6824a482fe7d170484790a5ec0462701c0",
+      "size": 7492
+    },
+    {
+      "path": "assets/drinks/thirst-trap.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/thirst-trap.webp?v=321125c3b377",
+      "sha256": "321125c3b37742bc49a333126673de5522c3d1cea5cc771651c9d6076001cf64",
+      "size": 14956
+    },
+    {
+      "path": "assets/drinks/tropic-hot.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/tropic-hot.webp?v=7767003ff55a",
+      "sha256": "7767003ff55a39e930ca5a658fba4deb606fc425533ce04ffd712611232fde34",
+      "size": 9514
+    },
+    {
+      "path": "assets/drinks/unsinkable.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/unsinkable.webp?v=f49a4be4d2d9",
+      "sha256": "f49a4be4d2d9b8c6d801e926f7e008c5ceac5146297641e4976f8af9f9fe4b05",
+      "size": 9500
+    },
+    {
+      "path": "assets/drinks/upside-down.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/upside-down.webp?v=4bb38bb6b697",
+      "sha256": "4bb38bb6b697ec2652908222d3f2edf556e8cce514b3bf833f9402fafc62ee4e",
+      "size": 13742
+    },
+    {
+      "path": "assets/drinks/vanilla-vibes.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/vanilla-vibes.webp?v=a1a7aa75c4d3",
+      "sha256": "a1a7aa75c4d3c2921f8dce50a3e98a47424560d0185cde015a62903bc465ec8e",
+      "size": 7998
+    },
+    {
+      "path": "assets/drinks/wake-shake.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/wake-shake.webp?v=520c8a27efdd",
+      "sha256": "520c8a27efdda151b4423e125d56510b41632291ded50ff1f0097bef8531e0f4",
+      "size": 11760
+    },
+    {
+      "path": "assets/drinks/wet-wild.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/wet-wild.webp?v=b1df50cc62b1",
+      "sha256": "b1df50cc62b116cd747a0656fc131466591332d5faf2dbe4051845803a84f9fe",
+      "size": 17568
+    },
+    {
+      "path": "assets/drinks/whip-it.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/whip-it.webp?v=aa380076fe3c",
+      "sha256": "aa380076fe3cba6f83054879508904e983e454e84577f1af053426c4e1da6ac2",
+      "size": 20502
+    },
+    {
+      "path": "assets/drinks/wired.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/wired.webp?v=5bd515d45ac5",
+      "sha256": "5bd515d45ac556663f0803d2e377d751afebcb86356ef70c298763725d9f15f2",
+      "size": 10034
+    },
+    {
+      "path": "assets/drinks/witch-better-have-my-candy.webp",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/assets/drinks/witch-better-have-my-candy.webp?v=35611ebd1ec0",
+      "sha256": "35611ebd1ec072d1e6fddcd00d8e1919fd18749f9abcad0d4cf9d25663034ffe",
+      "size": 18394
+    },
+    {
       "path": "tb-bootstrap.json",
-      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/tb-bootstrap.json?v=aaf6bf753c49",
-      "sha256": "aaf6bf753c496d428a14fd6f07c6116203dc5c851ebd76e5637c7a4b0771bd63",
+      "url": "https://raw.githubusercontent.com/nicholasroper-cloud/Thirsty-Beaches-/main/tb-bootstrap.json?v=3b1c8d495ec3",
+      "sha256": "3b1c8d495ec3609b569c4b68a304d1bb6b5b4917dbfa2b23fae7265e695ac1b6",
       "size": 546
     },
     {

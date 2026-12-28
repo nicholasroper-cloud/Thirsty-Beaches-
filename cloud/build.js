@@ -11,6 +11,7 @@ fs.mkdirSync(path.join(pub, "assets"), { recursive: true });
 
 // "Pay on my phone" price book: read straight from the kiosk page's menu (fails the build if it can't).
 require("./menu-from-kiosk.js").writeMenu(root);
+require("./names-from-kiosk.js").writeNames(root);
 
 /* The pages now carry their own key shim (reads ?k= once, sends it as an X-Key header, never in a data URL), so the same page
    works on the local server and here. This only checks it is there; an older page without it still gets the legacy shim. */
@@ -32,6 +33,7 @@ function page(src, dst) {
   h = h.replace("Make Station server not reachable. Is the kiosk PC on and on the same Wi-Fi?", "Can’t reach the station online. Check the Wi-Fi or mobile data.");
   fs.writeFileSync(path.join(pub, dst), h);
 }
+require("./recipes-for-stock.js").writeStockRecipes(root);
 page("make-station.html", "index.html");
 page("pickup-board.html", "board.html");
 
@@ -62,9 +64,12 @@ function orderPage() {
 }
 orderPage();
 for (const f of ["recipes.json"]) fs.copyFileSync(path.join(root, f), path.join(pub, f));
+fs.mkdirSync(path.join(pub, "assets", "drinks"), { recursive: true });                          // drink pictures for order.html (tools/kiosk-pictures.py)
+for (const f of fs.readdirSync(path.join(pub, "assets", "drinks"))) fs.rmSync(path.join(pub, "assets", "drinks", f));
+for (const f of fs.readdirSync(path.join(root, "assets", "drinks"))) if (/^[a-z0-9-]+\.webp$/.test(f)) fs.copyFileSync(path.join(root, "assets", "drinks", f), path.join(pub, "assets", "drinks", f));
 const addons = [path.join(root, "addons.json"), path.join(root, "..", "addons.json")].find(f => fs.existsSync(f));
 if (addons) fs.copyFileSync(addons, path.join(pub, "addons.json"));
-for (const name of ["logo.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "cup-80s-shell.webp", "cup-80s-cream.png", "cup-80s-liquid.png", "logo-480.webp"]) {
+for (const name of ["logo.png", "icon-192.png", "icon-512.png", "icon-maskable.png", "cup-80s-shell.webp", "cup-80s-cream.png", "cup-80s-liquid.png", "logo-480.webp", "logo-720.webp"]) {
   fs.copyFileSync(path.join(root, "assets", name), path.join(pub, "assets", name));
 }
 

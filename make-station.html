@@ -553,7 +553,7 @@ body:not(.training) #tickets ol li .what .hint:not(.keep){display:none}
 <body>
 <div class="app">
   <header class="top">
-    <img src="/assets/logo.png?v=logo20261018" alt="Thirsty Beaches" onerror="this.remove()">
+    <img src="/assets/logo-480.webp?v=logo20261018" alt="Thirsty Beaches" onerror="this.remove()">
     <div class="wordmark">Make Station<small>Stay thirsty, beaches</small></div>
     <div class="modes">
       <button class="mode" id="mTickets" aria-pressed="true">Tickets<span class="n" id="nWait">0</span></button>
@@ -564,7 +564,7 @@ body:not(.training) #tickets ol li .what .hint:not(.keep){display:none}
     <button class="mode v2btn" id="ageModeBtn" aria-pressed="true" title="Switch between Rush (90s/2m) and Classic (4m/8m) ticket aging">Rush 90s/2m</button>
     <button class="mode v2btn" id="tapBumpBtn" aria-pressed="false" title="Tap any drink header to check off all steps in 1 tap">Tap-Bump</button>
     <button class="mode v2btn" id="claimsBtn" title="Decode 4-char Arcade Secret Menu & VIP pickup codes">Claims<span class="bcount" id="nClaims" hidden>0</span></button>
-    <button class="mode v2btn" id="stock86Btn" title="1-tap 86 / Out of Stock synced live to 47-inch Kiosk & Web Menu">86 Stock<span class="bcount" id="n86" hidden>0</span></button>
+    <button class="mode v2btn" id="stock86Btn" title="1-tap 86 / Out of Stock takes it off the kiosk and phone menus">86 Stock<span class="bcount" id="n86" hidden>0</span></button>
     <button class="mode fs" id="fsBtn" title="Fill the whole screen">Full screen</button>
     <button class="mode voice" id="trainBtn" aria-pressed="false" title="Show the how-to hint under every step (for training)">Training off</button>
     <button class="mode voice" id="voiceBtn" aria-pressed="false" title="Read new tickets out loud">Voice off</button>
@@ -598,7 +598,7 @@ body:not(.training) #tickets ol li .what .hint:not(.keep){display:none}
 <div class="drawer-bg" id="stockDrawer" hidden role="dialog" aria-modal="true" aria-labelledby="stockDrawerT">
   <div class="drawer">
     <div class="drawer-h"><h3 id="stockDrawerT">Live 86 / Out of Stock</h3><button class="drawer-close" id="stockClose" type="button">Close</button></div>
-    <div class="drawer-sub"><span id="stockSyncMsg">Tapping any item updates the 47" Kiosk, Order Ahead &amp; Web Menu live.</span><input id="stockSearch" type="search" placeholder="Filter items…" style="max-width:220px;min-height:42px;padding:6px 12px;font-size:.95rem"></div>
+    <div class="drawer-sub"><span id="stockSyncMsg">Tap what ran out. The kiosk and phone menus hide it within 2 minutes.</span><input id="stockSearch" type="search" placeholder="Filter items…" style="max-width:220px;min-height:42px;padding:6px 12px;font-size:.95rem"></div>
     <div class="drawer-body" id="stockBody"></div>
   </div>
 </div>
@@ -616,7 +616,7 @@ body:not(.training) #tickets ol li .what .hint:not(.keep){display:none}
 <div class="bar" id="bar" hidden></div>
 <div class="savemsg" id="saveMsg" role="alert" hidden></div>
 <div class="ask" id="doneAsk" hidden role="dialog" aria-modal="true" aria-labelledby="doneAskT"><div class="box"><h3 id="doneAskT"></h3><p>Tick each item as you hand it over, or finish anyway.</p><div class="btns"><button class="keep">Keep making</button><button class="anyway">Done anyway</button></div></div></div>
-<div class="saver" id="saver" aria-hidden="true"><div class="grid"></div><div class="sun"></div><img src="/assets/logo.png?v=logo20261018" alt="Thirsty Beaches. Stay thirsty, beaches." onerror="this.remove()"><div class="time" id="saverTime"></div><div class="line">Stay thirsty, beaches</div><div class="made" id="saverMade"></div><div class="tap">Tap anywhere, or a new ticket wakes it</div></div>
+<div class="saver" id="saver" aria-hidden="true"><div class="grid"></div><div class="sun"></div><img src="/assets/logo-720.webp?v=logo20261018" alt="Thirsty Beaches. Stay thirsty, beaches." onerror="this.remove()"><div class="time" id="saverTime"></div><div class="line">Stay thirsty, beaches</div><div class="made" id="saverMade"></div><div class="tap">Tap anywhere, or a new ticket wakes it</div></div>
 <script>
 /* ---- access key: ?k=... on the address is read once, remembered, and sent as an X-Key header (never in the URL of a data call) ---- */
 (function(){try{var u=new URL(location.href),k=u.searchParams.get('k');if(k){localStorage.setItem('tb-key',k);u.searchParams.delete('k');history.replaceState(null,'',u.pathname+u.search+u.hash);}
@@ -970,11 +970,12 @@ function renderBatch(){
 const STOCK_GROUPS=[
   {title:'Ice & Bases',kind:'ingredient',items:['Pebble Ice','Dr Pepper','Diet Dr Pepper','Diet Coke','Coca-Cola','Sprite','Mountain Dew','Root Beer','Cream Soda','Energy Base','Lemonade','Pineapple Soft Serve','Vanilla Soft Serve']},
   {title:'Creams & Toppers',kind:'ingredient',items:['Coconut Cream','Half & Half','Sweet Cream','Vanilla Cream','Whipped Cream','Cold Foam','Popping Pearls','Freeze-Dried Candy','Maraschino Cherry']},
-  {title:'Syrups & Purées',kind:'ingredient',items:['Coconut','Peach','Blue Raspberry','Raspberry','Strawberry Puree','Mango Puree','Pineapple','Vanilla','Passion Fruit','Fresh Lime','Butterscotch','Toasted Marshmallow','Watermelon','Blackberry','Caramel','Chamoy','Tajin']}
+  {title:'Syrups & Purées',kind:'ingredient',items:['Coconut','Peach','Blue Raspberry','Raspberry','Strawberry','Strawberry Puree','Mango','Mango Puree','Pineapple','Vanilla','Passion Fruit','Fresh Lime','Butterscotch','Toasted Marshmallow','Watermelon','Blackberry','Caramel','Chamoy','Tajin']}
 ];
+const stockKey=n=>String(n||'').trim().toLowerCase().replace(/[^a-z0-9 '&-]/g,'').slice(0,60);      // the same spelling the server saves (Piña, commas, dots)
 function is86d(kind,name){
   const list=(extras.stock&&(kind==='ingredient'?extras.stock.ingredients:extras.stock.items))||[];
-  const k=name.toLowerCase();
+  const k=stockKey(name);
   return list.includes(k)||(k==='pineapple soft serve'&&list.includes('dole whip'));   // an 86 set before the rename still counts
 }
 function renderStockDrawer(){
@@ -993,9 +994,10 @@ function renderStockDrawer(){
   body.querySelectorAll('.s86-tile').forEach(btn=>btn.onclick=()=>toggleStock86(btn.dataset.skind,btn.dataset.sname));
 }
 async function toggleStock86(kind,name){
-  const key=name.toLowerCase();
+  const key=stockKey(name);
   const arrKey=kind==='ingredient'?'ingredients':'items';
   const cur=new Set((extras.stock&&extras.stock[arrKey])||[]);
+  const before=extras.stock,undo=()=>{extras.stock=before;updateV2Badges();renderStockDrawer();};      // not saved = the tile flips back
   const nextOut=!(cur.has(key)||(key==='pineapple soft serve'&&cur.has('dole whip')));
   if(nextOut)cur.add(key);else{cur.delete(key);if(key==='pineapple soft serve')cur.delete('dole whip');}
   extras.stock={...(extras.stock||{items:[],ingredients:[]}),[arrKey]:[...cur].sort(),updatedAt:Date.now()};
@@ -1006,8 +1008,13 @@ async function toggleStock86(kind,name){
     const d=await r.json().catch(()=>null);
     if(r.status===404||r.status===405){setExtrasSupported(false);if(msg)msg.textContent='This station is out of date: 86 was not saved. Update the station server.';return;}
     if(r.ok&&d&&d.stock){extras.stock=d.stock;updateV2Badges();renderStockDrawer();}
-    if(msg)msg.textContent=(d&&d.synced)?'✓ Synced live to 47" Kiosk, Order Ahead & Web Menu':'✓ Saved on station (syncs when tb-where secret is set)';
-  }catch(e){if(msg)msg.textContent='Saved locally — offline';}
+    if(!r.ok||!d||!d.stock)undo();
+    if(!msg)return;
+    if(!r.ok||!d||!d.stock)msg.textContent='Not saved: '+name+'. Tap it again.';
+    else if(!d.applied)msg.textContent='✓ Saved on this station only. The kiosk does not see it.';
+    else if(!d.applied.drinks&&!d.applied.options)msg.textContent='✓ Saved here. '+name+' is not a button on the kiosk, so tell the window too.';
+    else msg.textContent='✓ '+name+(nextOut?' marked out. The kiosk and phone menus hide it within 2 minutes.':' is back. The kiosk and phone menus show it within 2 minutes.');
+  }catch(e){undo();if(msg)msg.textContent='No connection: '+name+' was NOT saved. Tap it again.';}
 }
 function renderClaimsDrawer(){
   const box=$('#claimsList');if(!box)return;

@@ -28,6 +28,7 @@ const clover = http.createServer((req, res) => {
     const j = (code, obj) => { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); };
     const m = u.pathname.replace(/^\/v3\/merchants\/[^/]+/, "");
     if (req.method === "GET" && u.pathname === "/control.json") return j(200, fake.control);
+    if (req.method === "GET" && u.pathname === "/station.json") return fake.station ? j(200, fake.station) : j(503, {});
     if (req.method === "POST" && u.pathname === "/redeem") { const b = JSON.parse(body || "{}"); fake.prizeCalls.push({ redeem: !!b.redeem, key: req.headers["x-kiosk-key"] || null }); return j(200, b.redeem ? fake.prize.burn : fake.prize.check); }
     if (req.method === "POST" && u.pathname === "/api/mix") { fake.hdrs.push({ route: "mix", key: req.headers["x-kiosk-key"] || null }); const b = JSON.parse(body || "{}"); fake.mixBodies.push(b); return j(200, { name: "Boozy Bikini", why: "Pure vodka vibes", base: "Sprite", size: "16oz" }); }
     if (req.method === "POST" && u.pathname === "/api/vibe") { fake.hdrs.push({ route: "vibe", key: req.headers["x-kiosk-key"] || null }); fake.vibeCalls++; return j(200, { ai: true, id: "thirst-trap", nickname: "Drunk Pirate", reading: "Smells like weed", why: "A shot of rum" }); }
@@ -186,7 +187,7 @@ async function kioskTests(cloverPort) {
       { id: "ok-four", name: "Fine", blurb: "", label: "", catKey: "dirtysodas", mods: ["flavor:<script>"] },
     ] };
   const port = await freePort();
-  const c = spawnNode(dir, "kiosk-server.js", { CLOVER_API_TOKEN: "t", CLOVER_MERCHANT_ID: "M", CLOVER_BASE_URL: "http://127.0.0.1:" + cloverPort, PORT: String(port), KIOSK_HEARTBEAT_URL: "off", MIX_URL: "http://127.0.0.1:" + cloverPort + "/api/mix", VIBE_URL: "http://127.0.0.1:" + cloverPort + "/api/vibe", PRIZE_API: "http://127.0.0.1:" + cloverPort, KIOSK_KEY: "kiosk-secret-xyz", CONTROL_URL: "http://127.0.0.1:" + cloverPort + "/control.json" });
+  const c = spawnNode(dir, "kiosk-server.js", { STATION_CONTROL_URL: "http://127.0.0.1:" + cloverPort + "/station.json", TB_STATION_STOCK_MS: "150", CLOVER_API_TOKEN: "t", CLOVER_MERCHANT_ID: "M", CLOVER_BASE_URL: "http://127.0.0.1:" + cloverPort, PORT: String(port), KIOSK_HEARTBEAT_URL: "off", MIX_URL: "http://127.0.0.1:" + cloverPort + "/api/mix", VIBE_URL: "http://127.0.0.1:" + cloverPort + "/api/vibe", PRIZE_API: "http://127.0.0.1:" + cloverPort, KIOSK_KEY: "kiosk-secret-xyz", CONTROL_URL: "http://127.0.0.1:" + cloverPort + "/control.json" });
   ok(await waitUp(port), "kiosk server starts: " + c.out);
   try {
     eq((await get(port, "/assets/%00")).status, 400, "NUL byte in an asset path");
@@ -212,6 +213,14 @@ async function kioskTests(cloverPort) {
     ok(!/connect-src[^;]*\*/.test(csp), "no wildcard connect-src");
 
     // ---- S2: the page only gets validated control data ----
+    { // the make station's sold-out list joins the owner's list, stays when the station can't be reached, and leaves when it is back in stock
+      const sold = async () => JSON.parse((await get(port, "/control")).body).soldOut, until = async f => { for (let i = 0; i < 40; i++) { if (f(await sold())) return true; await sleep(75); } return false; };
+      fake.station = { soldOut: ["zzz-ignored"], soldOutOptions: [], station: { soldOut: ["beach-ball"], soldOutOptions: ["cream:Coconut Cream"] } };
+      ok(await until(s => s.includes("beach-ball") && s.includes("thirst-trap") && !s.includes("zzz-ignored")), "make station sold-outs reach the kiosk");
+      eq(JSON.parse((await get(port, "/control")).body).soldOutOptions.includes("cream:Coconut Cream"), true, "sold-out options too");
+      fake.station = null; await sleep(500); ok((await sold()).includes("beach-ball"), "station offline: sold out stays sold out");
+      fake.station = { station: { soldOut: [], soldOutOptions: [] } }; ok(await until(s => !s.includes("beach-ball") && s.includes("thirst-trap")), "back in stock, owner list untouched");
+    }
     const ctl = JSON.parse((await get(port, "/control")).body);
     eq(ctl.specials.map(x => x.id), ["ok-special"], "only the valid special survives (bad id, markup in name, long blurb, markup in a mod all dropped)");
     eq(ctl.soldOut, ["thirst-trap"]);

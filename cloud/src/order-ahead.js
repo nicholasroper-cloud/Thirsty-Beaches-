@@ -8,11 +8,13 @@
                               same kiosk-control.json the trailer kiosk uses (nothing else from it)
      onlineGate()          -> the extra checks qr.js runs for a cart with source:"online"
 
-   On when ORDER_AHEAD is "true" (set in wrangler.toml [vars], see OPS.md). Needs CLOVER_ECOMM_TOKEN or RELAY_KEY too.
+   On when ORDER_AHEAD is "true" (set in wrangler.toml [vars], see OPS.md). Phone pay must be working too (phone-pay.js).
    Orders are only taken while the trailer is live: tb-where /where says open:true (cached 60 s).
    Kiosk carts (no source) never come through here.                                              */
 import { norm, isChoice } from "./pricebook.js";
-import { checkoutConfigured } from "./relay.js";
+import { phonePay } from "./phone-pay.js";
+import { mapStock } from "./stock-map.js";
+import { KIOSK_MENU } from "./kiosk-menu.js";
 import { readStationStockOverlay } from "./kitchen-sync.js";
 
 const WHERE_URL = "https://tb-where.nicholasroper.workers.dev/where";
@@ -20,11 +22,20 @@ const CONTROL_URL = "https://raw.githubusercontent.com/nicholasroper-cloud/Thirs
 const WHERE_TTL_MS = 60000, WHERE_FAIL_TTL_MS = 15000;
 const CONTROL_TTL_MS = 60000;
 
-export const oaMemo = { where: null, whereAt: 0, control: null, controlAt: 0 };   // per-isolate caches
+export const oaMemo = { where: null, whereAt: 0, control: null, controlAt: 0, station: null };   // per-isolate caches
 
 const truthy = v => /^(1|true|yes|on)$/i.test(String(v == null ? "" : v).trim());
-export const orderAheadOn = env => truthy(env.ORDER_AHEAD) && checkoutConfigured(env) && env.QR_ENABLED !== "0";
+export const orderAheadOn = async env => truthy(env.ORDER_AHEAD) && (await phonePay(env)).ok;
 const intVar = (v, def, min, max) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
+/* The LG StanbyME screen: a kiosk with no trailer PC behind it. Phone pay goes through qr.js, pay at the window through lg-order.js.
+   Off unless LG_ORDERS is "true" (wrangler.toml [vars]). Its carts carry source:"lg". */
+export const lgOn = async env => truthy(env.LG_ORDERS) && (await phonePay(env)).ok;
+export const lgWindowOn = env => truthy(env.LG_ORDERS) && truthy(env.LG_WINDOW) && String(env.LG_KEY || "").length >= 32 && !!env.CLOVER_API_TOKEN;
+export async function lgGate(env) {
+  if (!(await lgOn(env))) return { status: 503, body: { error: "lg-off" } };
+  if (!(await trailerStatus(env)).open) return { status: 409, body: { error: "closed" } };
+  return null;
+}
 export const limits = env => ({
   maxItems: intVar(env.ORDER_AHEAD_MAX_ITEMS, 8, 1, 30),                 // drinks + treats per order
   maxCents: intVar(env.ORDER_AHEAD_MAX_TOTAL, 100, 5, 500) * 100,        // dollars
@@ -66,7 +77,7 @@ function cleanSpecial(s) {
     base: str(s.base, 120), baseItemId: str(s.baseItemId, 60), mods: strList(s.mods, 25), updated: str(s.updated, 40) };
 }
 /* The public slice of kiosk-control.json. Never the health-check URL, commands or settings. */
-export async function controlData(env) {
+async function ownerControl(env) {
   const now = Date.now();
   if (oaMemo.control && now - oaMemo.controlAt < CONTROL_TTL_MS && now >= oaMemo.controlAt) return oaMemo.control;
   let out;
@@ -81,31 +92,29 @@ export async function controlData(env) {
     out = { soldOut: [], soldOutOptions: [], specials: [], updated: "", stale: true };
   }
   oaMemo.control = out; oaMemo.controlAt = now;
-  const ov = await readStationStockOverlay(env);
-  if (ov && (ov.items.length || ov.ingredients.length)) {
-    const soldOut = Array.from(new Set([...(out.soldOut || []), ...ov.items]));
-    const soldOutOptions = Array.from(new Set([...(out.soldOutOptions || []), ...ov.ingredients]));
-    return { ...out, soldOut, soldOutOptions, stationStock: ov };
-  }
   return out;
+}
+/* The owner's list plus what the crew marked out on the make station. The station's part is read every time (never from the memo above)
+   and turned into the ids the menus use; "station" is that part alone, for the trailer kiosk (kiosk-server.js checkStationStock). */
+export async function controlData(env) {
+  const out = await ownerControl(env), ov = await readStationStockOverlay(env);
+  if (ov.failed && !oaMemo.station) return out;                       // no "station" part: the trailer kiosk keeps its last answer
+  const station = ov.failed ? oaMemo.station : (oaMemo.station = mapStock(ov, KIOSK_MENU));
+  return { ...out, soldOut: [...new Set([...out.soldOut, ...station.soldOut])], soldOutOptions: [...new Set([...out.soldOutOptions, ...station.soldOutOptions])], station };
 }
 
 /* First cart line asking for something marked sold out -> {line, what} | null.
    Same ids the kiosk greys out: drink ids (soldOut) and "<option key>:<choice name>" (soldOutOptions),
-   plus real-time Kitchen Board 86 names (case-insensitive item or ingredient names). */
+   and "Float: <soft serve>" added on top of a drink. */
 export function soldOutProblem(lines, control, menu) {
   const ids = new Set(control.soldOut || []), opts = new Set(control.soldOutOptions || []);
-  const normItems = new Set((control.soldOut || []).map(norm).filter(Boolean));
-  const normIngs = new Set((control.soldOutOptions || []).map(s => norm(s.includes(":") ? s.split(":").slice(1).join(":") : s)).filter(Boolean));
   if (!ids.size && !opts.size) return null;
   for (const [i, l] of lines.entries()) {
     const n = norm(l.name);
-    if (normItems.has(n)) return { line: i, what: l.name };
     const cats = l.catKey && Object.prototype.hasOwnProperty.call(menu.cats, l.catKey) ? [menu.cats[l.catKey]] : Object.values(menu.cats);
     for (const cat of cats) for (const it of cat.items) if (ids.has(it.id) && norm(it.name) === n) return { line: i, what: it.name };
     for (const m of l.mods || []) {
-      const mn = norm(m);
-      if (normIngs.has(mn)) return { line: i, what: m };
+      if (/^Float: /.test(m)) { if (opts.has("cap:" + m.slice(7))) return { line: i, what: m.slice(7) + (/soft serve/i.test(m) ? "" : " soft serve") }; continue; }
       for (const cat of cats) for (const o of cat.options)
         if (o.choices.some(ch => opts.has(o.key + ":" + ch.name) && isChoice(o, ch, m))) return { line: i, what: m };
     }
@@ -124,7 +133,7 @@ async function onlineRateLimited(env, req, perHour) {
 
 /* Checks before the cart is priced. -> null (go on) | {status, body} (refuse). */
 export async function onlineGate(req, env, body, site) {
-  if (!orderAheadOn(env)) return { status: 503, body: { error: "order-ahead-off" } };
+  if (!(await orderAheadOn(env))) return { status: 503, body: { error: "order-ahead-off" } };
   if (req.headers.get("origin") !== site) return { status: 403, body: { error: "origin not allowed" } };
   const lim = limits(env);
   if (await onlineRateLimited(env, req, lim.perHour)) return { status: 429, body: { error: "rate-limited" } };
@@ -142,9 +151,11 @@ export async function onlineAfterPricing(env, lines, menu) {
   const lim = limits(env);
   const total = lines.reduce((a, l) => a + l.price * l.qty, 0);
   if (total > lim.maxCents) return { status: 400, body: { error: "too-big", maxTotal: lim.maxCents } };
+  return soldOutGate(env, lines, menu);
+}
+export async function soldOutGate(env, lines, menu) {
   const sold = soldOutProblem(lines, await controlData(env), menu);
-  if (sold) return { status: 409, body: { error: "sold-out", line: sold.line, item: sold.what } };
-  return null;
+  return sold ? { status: 409, body: { error: "sold-out", line: sold.line, item: sold.what } } : null;
 }
 
 const pubJson = (obj, status = 200, maxAge = 30) => new Response(JSON.stringify(obj), { status, headers: {
@@ -157,8 +168,9 @@ export async function handleOrderAhead(req, env, url) {
   if (p !== "/api/order-ahead" && p !== "/api/control") return null;
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-methods": "GET, OPTIONS", "access-control-max-age": "600" } });
   if (req.method !== "GET") return pubJson({ error: "method" }, 405, 0);
-  if (p === "/api/control") return pubJson(await controlData(env), 200, 60);
-  const enabled = orderAheadOn(env);
-  const st = enabled ? await trailerStatus(env) : { open: false, label: "" };
-  return pubJson({ enabled, open: enabled && st.open, label: enabled && st.open ? st.label : "", maxItems: limits(env).maxItems });
+  if (p === "/api/control") return pubJson(await controlData(env), 200, 15);
+  const enabled = await orderAheadOn(env);
+  const lg = await lgOn(env), win = lgWindowOn(env);
+  const st = enabled || lg || win ? await trailerStatus(env) : { open: false, label: "" };
+  return pubJson({ enabled, open: enabled && st.open, label: enabled && st.open ? st.label : "", maxItems: limits(env).maxItems, lg: { enabled: lg, window: win, open: (lg || win) && st.open } });
 }

@@ -186,9 +186,11 @@ const strList = (a, n) => Array.isArray(a) ? a.filter(x => typeof x === "string"
 const num = (v, lo, hi) => (typeof v === "number" && isFinite(v) && v >= lo && v <= hi) ? v : undefined;
 const CONTROL_STALE_MS = 15 * 60000;
 /* quiet: the Worker's kiosk quiet mode (staff toggle on thirstybeaches.com/trailer). true = greeter OFF, whatever Control says. */
-function controlPublic(c, ageMs, quiet) {
+/* `station`: what the crew marked out on the make station, already as menu ids (cloud/src/stock-map.js); added to the owner's list. */
+function controlPublic(c, ageMs, quiet, station) {
   const src = (c && typeof c === "object" && !Array.isArray(c)) ? c : {};
-  const out = { soldOut: strList(src.soldOut, 500), soldOutOptions: strList(src.soldOutOptions, 500),
+  const st = station && typeof station === "object" ? station : {}, both = (a, b) => [...new Set([...strList(a, 500), ...strList(b, 500)])];
+  const out = { soldOut: both(src.soldOut, st.soldOut), soldOutOptions: both(src.soldOutOptions, st.soldOutOptions),
     specials: (Array.isArray(src.specials) ? src.specials.slice(0, 20) : []).map(cleanSpecial).filter(Boolean),
     updated: typeof src.updated === "string" ? src.updated.slice(0, 40) : "" };
   // greeter: the camera is ON only for the literal boolean true (compliance gate 2026-11-15); the rest are tuning numbers
